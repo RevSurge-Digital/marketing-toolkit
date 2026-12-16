@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schema Markup Generator</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="A JSON-LD structured data generator for SEO. Pick one of twelve schema.org types, including LocalBusiness, Organization, FAQPage, Article, Product, Event, Person and JobPosting, fill in a form, and get a script tag that is validated as you type and ready to copy. Also called a schema generator or rich results markup builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{
+  /* layout: inputs on the left, live result on the right from 880px; one column below */
+  --bg:#f2f4f8;--panel:#ffffff;--ink:#0f1a2c;--muted:#566176;--line:#d7dde8;--accent:#1846e8;--accent-ink:#ffffff;--soft:#e8edfb;
+  --good:#0c7347;--warn:#9a5b00;--bad:#bd2727;--goodbg:#e1f3ea;--warnbg:#fbefd9;--badbg:#fbe4e4;
+  --serp-link:#1a0dab;--serp-text:#4d5156;--serp-url:#202124;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0b111c;--panel:#141c2b;--ink:#e9eef8;--muted:#9aa6bb;--line:#2a3549;--accent:#7f9cff;--accent-ink:#0b111c;--soft:#1c2740;
+  --good:#5fd39b;--warn:#f1b755;--bad:#ff8a8a;--goodbg:#12301f;--warnbg:#33260d;--badbg:#3a1717;
+  --serp-link:#8ab4f8;--serp-text:#bdc1c6;--serp-url:#dadce0}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0b111c;--panel:#141c2b;--ink:#e9eef8;--muted:#9aa6bb;--line:#2a3549;--accent:#7f9cff;--accent-ink:#0b111c;--soft:#1c2740;
+  --good:#5fd39b;--warn:#f1b755;--bad:#ff8a8a;--goodbg:#12301f;--warnbg:#33260d;--badbg:#3a1717;
+  --serp-link:#8ab4f8;--serp-text:#bdc1c6;--serp-url:#dadce0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);padding:28px 20px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.top{display:flex;flex-direction:column;gap:6px;max-width:68ch}
+.kicker{margin:0;font:500 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font:700 clamp(28px,4.4vw,40px)/1.05 var(--display);letter-spacing:-.02em;text-wrap:balance}
+h2{margin:0;font:600 13px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lede{margin:0;color:var(--muted)}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:880px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label,.lab{font:500 13px/1.3 var(--body);color:var(--muted)}
+.req{color:var(--bad)}
+input[type=text],input[type=url],input[type=date],input[type=number],textarea,select{width:100%;font:400 15px/1.4 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 11px}
+textarea{resize:vertical;min-height:84px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+button{font:600 14px/1 var(--body);cursor:pointer;border-radius:7px;padding:10px 14px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+button.ghost{background:transparent;color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.check{display:inline-flex;gap:7px;align-items:center;font-size:14px;color:var(--ink)}
+.meter{display:flex;flex-direction:column;gap:5px}
+.meter .mhead{display:flex;justify-content:space-between;gap:10px;font:500 12.5px/1.2 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.meter .bar{height:7px;border-radius:99px;background:var(--soft);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:var(--good);border-radius:99px;transition:width .15s}
+.meter.warn .bar i{background:var(--warn)}.meter.bad .bar i{background:var(--bad)}
+.meter.bad .mhead b{color:var(--bad)}.meter.warn .mhead b{color:var(--warn)}.meter.good .mhead b{color:var(--good)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.checks li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;padding:9px 10px;border-radius:8px;border-left:4px solid var(--line);background:var(--bg)}
+.checks li.good{border-left-color:var(--good)}.checks li.warn{border-left-color:var(--warn)}.checks li.bad{border-left-color:var(--bad)}
+.checks strong{font-weight:600;font-size:14.5px}.checks p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.pill{display:inline-block;text-align:center;font:500 11.5px/1 var(--mono);padding:5px 6px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.good .pill,.pill.good{background:var(--goodbg);color:var(--good)}.warn .pill,.pill.warn{background:var(--warnbg);color:var(--warn)}.bad .pill,.pill.bad{background:var(--badbg);color:var(--bad)}
+pre.out{margin:0;font:400 13px/1.55 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;max-height:460px;overflow-y:auto}
+.note{margin:0;font-size:13px;color:var(--muted)}
+.tag{font:500 11.5px/1 var(--mono);padding:4px 7px;border-radius:5px;background:var(--soft);color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.serp{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;font-family:Arial,Helvetica,sans-serif;min-width:0;overflow:hidden}
+.serp.mobile{max-width:390px}
+.serp .site{display:flex;gap:10px;align-items:center;margin-bottom:6px;min-width:0}
+.serp .fav{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;font:700 13px Arial}
+.serp .sn{font-size:14px;color:var(--serp-url);line-height:1.3}
+.serp .bc{font-size:12px;color:var(--serp-text);line-height:1.3;overflow-wrap:anywhere}
+.serp .ad{font:700 12px Arial;color:var(--serp-url);margin-bottom:4px}
+.serp .ti{font-size:20px;line-height:1.3;color:var(--serp-link);margin:0 0 3px;overflow-wrap:anywhere}
+.serp.mobile .ti{font-size:18px}
+.serp .stars{font-size:13px;color:var(--serp-text);margin-bottom:2px}.serp .stars span{color:#e7a400;letter-spacing:1px}
+.serp .de{font-size:14px;line-height:1.58;color:var(--serp-text);margin:0;overflow-wrap:anywhere}
+.serp b{font-weight:700}
+.aio{border:1px dashed var(--line);border-radius:10px;padding:12px;font:400 13px/1.45 var(--body);color:var(--muted);background:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:500 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+footer{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+:root{--accent:#0c7347;--soft:#e1f3ea}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#5fd39b;--soft:#12301f}}:root[data-theme="dark"]{--accent:#5fd39b;--soft:#12301f}:root{--display:"Manrope",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif}
+body{font-family:"Manrope",system-ui,sans-serif;padding:0;border-top:0}
+h1{font:500 clamp(34px,4.6vw,52px)/1.04 "Manrope",sans-serif;letter-spacing:-.04em;word-spacing:.1em}
+.kicker{font:600 12px/1 "Manrope",sans-serif;letter-spacing:.3em}
+h2{font:700 12px/1.2 "Manrope",sans-serif;letter-spacing:.2em}
+.field label,.lab,.hint,.note,.checks strong,.checks p,td,button,input[type=text],input[type=url],input[type=date],textarea,select,.lede,footer{font-family:"Manrope",sans-serif}
+th,.tile span,.meter .mhead,.pill,.tag,.stat span{font-family:"Manrope",sans-serif;font-weight:700;letter-spacing:.12em}
+.tile b,.stat b{font:600 27px/1.1 "Manrope",sans-serif;letter-spacing:-.035em}
+td.n,th.n,.brow b{font-family:"Manrope",sans-serif;font-variant-numeric:tabular-nums}
+button,input[type=text],input[type=url],input[type=date],textarea,select{border-radius:11px}
+textarea[style*="mono"],pre.out{font-family:"IBM Plex Mono",ui-monospace,monospace}
+body{background:var(--panel)}
+body::before{content:"";position:fixed;left:0;top:0;bottom:0;width:41%;background:radial-gradient(150% 110% at 15% 0%,#1a9468 0%,#0e6b4a 48%,#0a4a34 110%)}
+.wrap{position:relative;max-width:none;display:grid;grid-template-columns:41% 59%;gap:0;align-content:start;min-height:100vh}
+.top{grid-column:1;max-width:none;padding:52px 44px 4px 52px;color:#fff;gap:12px}
+.kicker{color:rgba(255,255,255,.86)}.lede{color:rgba(255,255,255,.86);font-size:16.5px}
+h1{font-size:clamp(30px,3.6vw,46px)}
+.grid{display:contents}
+.grid>:first-child{grid-column:1;margin:24px 44px 26px 52px;border:0;border-radius:20px;padding:22px;box-shadow:0 26px 50px -24px rgba(0,0,0,.45)}
+.grid>.col{grid-column:2;grid-row:1/span 4;padding:52px 56px 40px;gap:30px}
+.col .panel{border:0;border-radius:0;padding:0 0 30px;border-bottom:1px solid var(--line);background:transparent}
+.col .panel:last-child{border-bottom:0}
+footer{grid-column:1;margin:0 44px 36px 52px;border-top:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.82)}footer a{color:#fff}
+body::after{content:"";position:fixed;left:0;top:0;bottom:0;width:41%;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");opacity:.14;mix-blend-mode:overlay;pointer-events:none}
+footer{flex-direction:column;gap:14px;padding-top:22px}
+.sig{display:flex;align-items:center;gap:14px}.sig .mono{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font:500 16px/1 "Fraunces",serif;letter-spacing:.04em;flex:none}
+.sig span{font-weight:600;font-size:14px;letter-spacing:.02em}.sig small{display:block;font-weight:400;font-size:12.5px;opacity:.8}
+.col .tile{background:transparent;border-left:0;border-top:2px solid var(--line);border-radius:0;padding:14px 0 0}
+.col .tile.good{border-top-color:var(--good)}.col .tile.warn{border-top-color:var(--warn)}.col .tile.bad{border-top-color:var(--bad)}
+.col .tile b,.col .stat b{font-size:32px}.col .tiles{gap:18px 22px}
+.col .stat{background:transparent;border-top:2px solid var(--line);border-radius:0;padding:14px 0 0}
+.col .checks li{background:transparent;border-radius:0;padding:12px 0 12px 14px;border-bottom:1px solid var(--line)}.col .checks{gap:0}
+
+@media(max-width:880px){body::before,body::after{position:absolute;width:100%;height:300px;bottom:auto}.wrap{display:flex;flex-direction:column}.top{padding:36px 20px 0}.grid{display:flex;flex-direction:column;gap:0}.grid>:first-child{margin:22px 20px}.grid>.col{padding:8px 20px 24px}footer{margin:0 20px 28px;color:var(--muted);border-top-color:var(--line)}footer a{color:var(--accent)}}
+
+.types{display:flex;flex-wrap:wrap;gap:6px}.types button{padding:7px 10px;font-size:13px}
+.hint{font-size:12px;color:var(--muted)}
+</style></head><body><div class="wrap">
+<header class="top"><p class="kicker">SEO &amp; AEO · runs in your browser</p><h1>Schema Markup Generator</h1>
+<p class="lede">Build JSON-LD for twelve schema types. The output is checked as you fill in the form. One syntax error makes search engines ignore the whole block, so the tag you copy here is always valid JSON.</p></header>
+<main class="grid">
+<section class="panel" aria-label="Schema form">
+  <div class="row" style="justify-content:space-between"><h2>Schema type</h2><span class="tag" id="exTag">Sample data</span></div>
+  <div class="types" id="types" role="group" aria-label="Schema type"></div>
+  <div id="form" class="col" style="gap:12px"></div>
+  <div class="row"><button class="ghost" id="fillEx" type="button">Load sample data</button><button class="ghost" id="clear" type="button">Clear</button></div>
+</section>
+<div class="col">
+  <section class="panel" aria-label="Validation"><div class="row" style="justify-content:space-between"><h2>Validation</h2><span class="pill" id="score"></span></div><ul class="checks" id="checks"></ul></section>
+  <section class="panel" aria-label="JSON-LD"><div class="row" style="justify-content:space-between"><h2>JSON-LD</h2><button id="copy" type="button">Copy script tag</button></div><pre class="out" id="out"></pre>
+  <p class="note">Paste the tag into the page's head, then confirm it in Google's Rich Results Test. Markup must describe content that is visible on the page.</p></section>
+</div>
+</main>
+<footer><span class="sig"><b class="mono">EM</b><span>Built by Ed Magda Jr.<small>Growth Marketing Leader Who Builds With Claude</small></span></span><span>More free tools at <a href="https://claude.ai/u/digitalmarketer">claude.ai/u/digitalmarketer</a></span></footer>
+</div>
+<script>const $=s=>document.querySelector(s);
+const TITLE_FONT='20px Arial',DESC_FONT='14px Arial';
+const LIMITS={title:{desktop:600,mobile:470},desc:{desktop:960,mobile:680}};
+const _cv=document.createElement('canvas').getContext('2d');
+function px(t,font){_cv.font=font;return Math.round(_cv.measureText(t).width)}
+function cut(t,font,limit){
+  if(px(t,font)<=limit)return{text:t,cut:false};
+  let lo=0,hi=t.length;
+  while(lo<hi){const m=(lo+hi+1)>>1;px(t.slice(0,m)+' ...',font)<=limit?lo=m:hi=m-1}
+  let s=t.slice(0,lo);const sp=s.lastIndexOf(' ');
+  if(sp>lo*0.6)s=s.slice(0,sp);
+  s=s.replace(/[\s,;:.\-]+$/,'');
+  return{text:s+' ...',cut:true};
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function reEsc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function bold(text,kw){
+  let h=esc(text);
+  const words=(kw||'').trim().split(/\s+/).filter(w=>w.length>1).map(w=>reEsc(esc(w)));
+  if(!words.length)return h;
+  return h.replace(new RegExp('\\b('+words.join('|')+')\\b','gi'),'<b>$1</b>');
+}
+function setMeter(el,label,val,limit,lowWarn){
+  const over=val>limit,low=lowWarn&&val<lowWarn;
+  el.className='meter '+(over?'bad':low?'warn':'good');
+  el.innerHTML='<div class="mhead"><span>'+label+'</span><b>'+val+' / '+limit+' px</b></div><div class="bar"><i style="width:'+Math.min(100,Math.round(val/limit*100))+'%"></i></div>';
+}
+function copyText(btn,text){
+  const old=btn.textContent,done=m=>{btn.textContent=m;setTimeout(()=>btn.textContent=old,1600)};
+  try{navigator.clipboard.writeText(text).then(()=>done('Copied'),()=>done('Select the text and copy'))}catch(e){done('Select the text and copy')}
+}
+function checksHTML(list){
+  return list.map(c=>'<li class="'+c.s+'"><span class="pill">'+({good:'Pass',warn:'Check',bad:'Fix'}[c.s])+'</span><div><strong>'+esc(c.t)+'</strong><p>'+esc(c.d)+'</p></div></li>').join('');
+}
+function save(key,obj){try{localStorage.setItem(key,JSON.stringify(obj))}catch(e){}}
+function load(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}}
+function ph(map,ex){for(const k in map){const e=$(map[k]);if(e&&typeof ex[k]==='string'&&ex[k])e.placeholder=(e.tagName==='TEXTAREA'?'':'e.g. ')+ex[k]}}
+function clearBtn(sels,render){const b=$('#clear');if(b)b.addEventListener('click',()=>{sels.forEach(s=>{const e=$(s);if(e.type==='checkbox')e.checked=false;else e.value=''});$('#exTag').hidden=true;render()})}
+
+// field: [key,label,kind,required(1)/recommended(2)/optional(0),example]  kinds: text,long,url,date,num,list(comma),lines,pairs("A | B" per line)
+const T={
+LocalBusiness:[['name','Business name','text',1,'Example Plumbing Co.'],['url','Website','url',2,'https://www.example.com'],['telephone','Phone, same as your Google Business Profile','text',2,'+1-555-555-0100'],['street','Street address','text',2,'123 Main St'],['city','City','text',2,'Anytown'],['region','State or region','text',2,'ST'],['postal','Postal code','text',2,'00000'],['country','Country code','text',0,'US'],['areaServed','Areas served, comma separated','list',0,'Anytown, Nearby Town, Westside'],['hours','Opening hours, one per line','lines',0,'Mo-Fr 08:00-17:00\nSa 09:00-13:00'],['priceRange','Price range','text',0,'$$'],['image','Image URL','url',0,'https://www.example.com/storefront.jpg'],['sameAs','Profile URLs, one per line','lines',0,'https://www.facebook.com/example']],
+Organization:[['name','Organization name','text',1,'Example Plumbing Co.'],['url','Website','url',1,'https://www.example.com'],['logo','Logo URL','url',2,'https://www.example.com/logo.png'],['description','Description','long',0,'Licensed residential and commercial plumbing in the Anytown area.'],['email','Email','text',0,'hello@example.com'],['telephone','Phone','text',0,'+1-555-555-0100'],['sameAs','Profiles you control, one per line','lines',2,'https://www.linkedin.com/company/example\nhttps://www.facebook.com/example']],
+FAQPage:[['faq','Questions and answers, one per line as Question | Answer','pairs',1,'Do you charge for estimates? | No. Estimates are free and come in writing.\nAre you open on weekends? | Yes, emergency calls are answered 24 hours a day.']],
+Breadcrumbs:[['crumbs','Breadcrumb trail, one per line as Name | URL','pairs',1,'Home | https://www.example.com/\nServices | https://www.example.com/services/\nEmergency Plumber | https://www.example.com/services/emergency-plumber/']],
+Article:[['headline','Headline','text',1,'How to Shut Off Your Water Main in an Emergency'],['description','Summary','long',0,'A two-minute guide to finding and closing your main valve.'],['image','Image URL','url',2,'https://www.example.com/water-main.jpg'],['author','Author name','text',2,'Jordan Example'],['publisher','Publisher name','text',0,'Example Plumbing Co.'],['publisherLogo','Publisher logo URL','url',0,'https://www.example.com/logo.png'],['datePublished','Date published','date',2,'2026-11-03'],['dateModified','Date modified','date',0,'2026-12-01'],['pageUrl','Page URL','url',0,'https://www.example.com/blog/shut-off-water-main']],
+Service:[['name','Service name','text',1,'Emergency Plumbing Repair'],['serviceType','Service type','text',0,'Plumbing'],['description','Description','long',2,'Same-day repair of burst pipes, leaks and sewer backups.'],['provider','Provider name','text',2,'Example Plumbing Co.'],['providerUrl','Provider website','url',0,'https://www.example.com'],['areaServed','Areas served, comma separated','list',0,'Anytown, Nearby Town']],
+Product:[['name','Product name','text',1,'ExampleBrand 50 Gallon Water Heater'],['description','Description','long',0,'Electric water heater with a ten-year tank warranty.'],['image','Image URL','url',2,'https://www.example.com/examplebrand-50.jpg'],['brand','Brand','text',0,'ExampleBrand'],['sku','SKU','text',0,'EB-50E'],['price','Price','num',2,'649.00'],['currency','Currency code','text',0,'USD'],['availability','Availability','select:InStock,OutOfStock,PreOrder,BackOrder',0,'InStock'],['offerUrl','Product page URL','url',0,'https://www.example.com/shop/examplebrand-50'],['ratingValue','Average rating','num',0,'4.8'],['reviewCount','Number of reviews','num',0,'64']],
+HowTo:[['name','Title','text',1,'How to Shut Off Your Water Main'],['description','Description','long',0,'Stop a leak fast by closing the main valve.'],['totalTime','Total time, ISO 8601 (PT5M is five minutes)','text',0,'PT5M'],['steps','Steps, one per line','lines',1,'Find the main valve, usually where the water line enters the house.\nTurn the handle clockwise until it stops.\nOpen a faucet to drain the remaining pressure.']],
+Event:[['name','Event name','text',1,'Free Home Plumbing Workshop'],['startDate','Start date','date',1,'2027-02-06'],['endDate','End date','date',0,'2027-02-06'],['venue','Venue name','text',2,'Community Library'],['street','Street address','text',0,'456 Center St'],['city','City','text',0,'Anytown'],['region','State or region','text',0,'ST'],['description','Description','long',0,'A hands-on morning session on leaks, valves and water heaters.'],['organizer','Organizer','text',0,'Example Plumbing Co.'],['price','Ticket price','num',0,'0'],['currency','Currency code','text',0,'USD'],['ticketUrl','Ticket URL','url',0,'https://www.example.com/workshop']],
+Person:[['name','Full name','text',1,'Jordan Example'],['jobTitle','Job title','text',2,'Master Plumber'],['worksFor','Works for','text',0,'Example Plumbing Co.'],['url','Website','url',2,'https://www.example.com/team/jordan-example'],['image','Photo URL','url',0,'https://www.example.com/jordan.jpg'],['email','Email','text',0,'jordan@example.com'],['knowsAbout','Topics, comma separated','list',0,'Plumbing, Water heaters, Leak detection'],['sameAs','Profile URLs, one per line','lines',2,'https://www.linkedin.com/in/example']],
+WebSite:[['name','Site name','text',1,'Example Plumbing Co.'],['url','Home page URL','url',1,'https://www.example.com'],['searchUrl','Site search URL with {search_term_string}','text',0,'https://www.example.com/?s={search_term_string}']],
+JobPosting:[['title','Job title','text',1,'Apprentice Plumber'],['description','Job description','long',1,'Join our service team. Paid training, a company van and full benefits.'],['datePosted','Date posted','date',1,'2026-12-01'],['validThrough','Apply by','date',2,'2027-01-31'],['employmentType','Employment type','select:FULL_TIME,PART_TIME,CONTRACTOR,TEMPORARY,INTERN',0,'FULL_TIME'],['org','Hiring organization','text',1,'Example Plumbing Co.'],['orgUrl','Organization website','url',0,'https://www.example.com'],['street','Street address','text',0,'123 Main St'],['city','City','text',2,'Anytown'],['region','State or region','text',2,'ST'],['postal','Postal code','text',0,'00000'],['country','Country code','text',2,'US'],['salaryMin','Salary from','num',0,'20'],['salaryMax','Salary to','num',0,'26'],['currency','Currency code','text',0,'USD'],['unit','Salary unit','select:HOUR,DAY,WEEK,MONTH,YEAR',0,'HOUR']]
+};
+const list=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+const lines=s=>(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const pairs=s=>lines(s).map(l=>{const i=l.indexOf('|');return i<0?[l,'']:[l.slice(0,i).trim(),l.slice(i+1).trim()]});
+const addr=v=>({'@type':'PostalAddress',streetAddress:v.street,addressLocality:v.city,addressRegion:v.region,postalCode:v.postal,addressCountry:v.country});
+const B={
+LocalBusiness:v=>({'@type':'LocalBusiness',name:v.name,url:v.url,telephone:v.telephone,image:v.image,priceRange:v.priceRange,address:addr(v),areaServed:list(v.areaServed),openingHours:lines(v.hours),sameAs:lines(v.sameAs)}),
+Organization:v=>({'@type':'Organization',name:v.name,url:v.url,logo:v.logo,description:v.description,email:v.email,telephone:v.telephone,sameAs:lines(v.sameAs)}),
+FAQPage:v=>({'@type':'FAQPage',mainEntity:pairs(v.faq).filter(p=>p[0]&&p[1]).map(p=>({'@type':'Question',name:p[0],acceptedAnswer:{'@type':'Answer',text:p[1]}}))}),
+Breadcrumbs:v=>({'@type':'BreadcrumbList',itemListElement:pairs(v.crumbs).filter(p=>p[0]).map((p,i)=>({'@type':'ListItem',position:i+1,name:p[0],item:p[1]}))}),
+Article:v=>({'@type':'Article',headline:v.headline,description:v.description,image:v.image,author:v.author?{'@type':'Person',name:v.author}:'',publisher:v.publisher?{'@type':'Organization',name:v.publisher,logo:v.publisherLogo?{'@type':'ImageObject',url:v.publisherLogo}:''}:'',datePublished:v.datePublished,dateModified:v.dateModified,mainEntityOfPage:v.pageUrl}),
+Service:v=>({'@type':'Service',name:v.name,serviceType:v.serviceType,description:v.description,provider:v.provider?{'@type':'Organization',name:v.provider,url:v.providerUrl}:'',areaServed:list(v.areaServed)}),
+Product:v=>({'@type':'Product',name:v.name,description:v.description,image:v.image,brand:v.brand?{'@type':'Brand',name:v.brand}:'',sku:v.sku,offers:v.price?{'@type':'Offer',price:v.price,priceCurrency:v.currency||'USD',availability:v.availability?'https://schema.org/'+v.availability:'',url:v.offerUrl}:'',aggregateRating:v.ratingValue&&v.reviewCount?{'@type':'AggregateRating',ratingValue:v.ratingValue,reviewCount:v.reviewCount}:''}),
+HowTo:v=>({'@type':'HowTo',name:v.name,description:v.description,totalTime:v.totalTime,step:lines(v.steps).map((s,i)=>({'@type':'HowToStep',position:i+1,text:s}))}),
+Event:v=>({'@type':'Event',name:v.name,startDate:v.startDate,endDate:v.endDate,description:v.description,location:v.venue?{'@type':'Place',name:v.venue,address:{'@type':'PostalAddress',streetAddress:v.street,addressLocality:v.city,addressRegion:v.region}}:'',organizer:v.organizer?{'@type':'Organization',name:v.organizer}:'',offers:v.price!==''&&v.price!==undefined?{'@type':'Offer',price:v.price,priceCurrency:v.currency||'USD',url:v.ticketUrl}:''}),
+Person:v=>({'@type':'Person',name:v.name,jobTitle:v.jobTitle,worksFor:v.worksFor?{'@type':'Organization',name:v.worksFor}:'',url:v.url,image:v.image,email:v.email,knowsAbout:list(v.knowsAbout),sameAs:lines(v.sameAs)}),
+WebSite:v=>({'@type':'WebSite',name:v.name,url:v.url,potentialAction:v.searchUrl?{'@type':'SearchAction',target:{'@type':'EntryPoint',urlTemplate:v.searchUrl},'query-input':'required name=search_term_string'}:''}),
+JobPosting:v=>({'@type':'JobPosting',title:v.title,description:v.description,datePosted:v.datePosted,validThrough:v.validThrough,employmentType:v.employmentType,hiringOrganization:v.org?{'@type':'Organization',name:v.org,sameAs:v.orgUrl}:'',jobLocation:v.city||v.street?{'@type':'Place',address:addr(v)}:'',baseSalary:v.salaryMin||v.salaryMax?{'@type':'MonetaryAmount',currency:v.currency||'USD',value:{'@type':'QuantitativeValue',minValue:v.salaryMin,maxValue:v.salaryMax,unitText:v.unit}}:''})
+};
+function clean(o){
+  if(Array.isArray(o)){const a=o.map(clean).filter(x=>x!==undefined);return a.length?a:undefined}
+  if(o&&typeof o==='object'){const r={};for(const k in o){const c=clean(o[k]);if(c!==undefined)r[k]=c}const keys=Object.keys(r).filter(k=>k!=='@type');return keys.length?r:undefined}
+  return o===''||o===undefined||o===null?undefined:o;
+}
+const isUrl=s=>{try{const u=new URL(s);return u.protocol==='http:'||u.protocol==='https:'}catch(e){return false}};
+let state=load('schema-gen')||{type:'LocalBusiness',vals:{},touched:false};
+function exVals(t){const v={};T[t].forEach(f=>v[f[0]]=f[4]);return v}
+
+function drawTypes(){$('#types').innerHTML=Object.keys(T).map(t=>'<button type="button" class="ghost" data-t="'+t+'" aria-pressed="'+(t===state.type)+'">'+t+'</button>').join('')}
+function drawForm(){
+  const v=state.vals[state.type]||{};
+  $('#form').innerHTML=T[state.type].map(f=>{const id='f-'+f[0],val=esc(v[f[0]]||''),lab='<label for="'+id+'">'+esc(f[1])+(f[3]===1?' <span class="req">required</span>':'')+'</label>';
+    let inp;
+    if(f[2]==='long'||f[2]==='lines'||f[2]==='pairs')inp='<textarea id="'+id+'" data-k="'+f[0]+'" rows="'+(f[2]==='long'?2:4)+'" placeholder="'+esc(f[4])+'">'+val+'</textarea>';
+    else if(f[2].startsWith('select:'))inp='<select id="'+id+'" data-k="'+f[0]+'"><option value="">Not set</option>'+f[2].slice(7).split(',').map(o=>'<option'+(o===v[f[0]]?' selected':'')+'>'+o+'</option>').join('')+'</select>';
+    else inp='<input id="'+id+'" data-k="'+f[0]+'" type="'+(f[2]==='date'?'date':'text')+'" value="'+val+'" placeholder="e.g. '+esc(f[4])+'"'+(f[2]==='num'?' inputmode="decimal"':'')+'>';
+    return '<div class="field">'+lab+inp+'</div>'}).join('');
+  $('#form').querySelectorAll('[data-k]').forEach(e=>e.addEventListener('input',()=>{(state.vals[state.type]=state.vals[state.type]||{})[e.dataset.k]=e.value;state.touched=true;render()}));
+}
+function validate(t,v){
+  const o=[];
+  T[t].forEach(f=>{const val=(v[f[0]]||'').trim(),name=f[1].split(',')[0];
+    if(!val){if(f[3]===1)o.push({s:'bad',t:name,d:'Required for '+t+'. Fill this in.'});else if(f[3]===2)o.push({s:'warn',t:name,d:'Recommended. Search engines use it for richer results.'});return}
+    if(f[2]==='url'&&!isUrl(val))o.push({s:'bad',t:name,d:'Not a full URL. Start with https://'});
+    if(f[2]==='date'&&!/^\d{4}-\d{2}-\d{2}$/.test(val))o.push({s:'bad',t:name,d:'Use the format YYYY-MM-DD.'});
+    if(f[2]==='num'&&isNaN(Number(val)))o.push({s:'bad',t:name,d:'Enter a number without symbols.'});
+    if(f[2]==='lines'&&f[0]==='sameAs'){const badU=lines(val).filter(u=>!isUrl(u));if(badU.length)o.push({s:'bad',t:name,d:badU.length+' line'+(badU.length===1?' is':'s are')+' not a full URL.'})}
+    if(f[2]==='pairs'){const ps=pairs(val),miss=ps.filter(p=>!p[0]||!p[1]).length;if(miss)o.push({s:'bad',t:name,d:miss+' line'+(miss===1?' is':'s are')+' missing the | separator or one side of it.'});
+      if(t==='Breadcrumbs'){const b=ps.filter(p=>p[1]&&!isUrl(p[1])).length;if(b)o.push({s:'bad',t:name,d:b+' breadcrumb URL'+(b===1?' is':'s are')+' not a full URL.'})}}
+  });
+  if(t==='Article'&&(v.headline||'').length>110)o.push({s:'warn',t:'Headline length',d:'Over 110 characters. Google may not show it in rich results.'});
+  if(t==='Event'&&v.startDate&&v.endDate&&v.endDate<v.startDate)o.push({s:'bad',t:'End date',d:'The end date is before the start date.'});
+  if(t==='JobPosting'&&v.salaryMin&&v.salaryMax&&Number(v.salaryMax)<Number(v.salaryMin))o.push({s:'bad',t:'Salary range',d:'The top of the range is lower than the bottom.'});
+  if(t==='Product'&&((v.ratingValue&&!v.reviewCount)||(!v.ratingValue&&v.reviewCount)))o.push({s:'warn',t:'Rating',d:'A rating needs both the average and the number of reviews, so it was left out.'});
+  if(t==='WebSite'&&v.searchUrl&&!v.searchUrl.includes('{search_term_string}'))o.push({s:'bad',t:'Site search URL',d:'Must contain {search_term_string} where the query goes.'});
+  return o;
+}
+function render(){
+  const t=state.type,v=state.vals[t]||{},tv={};for(const k in v)tv[k]=typeof v[k]==='string'?v[k].trim():v[k];
+  const body=clean(B[t](tv))||{'@type':t==='Breadcrumbs'?'BreadcrumbList':t};
+  const json=JSON.stringify(Object.assign({'@context':'https://schema.org'},body),null,2);
+  let ok=true;try{JSON.parse(json)}catch(e){ok=false}
+  const issues=validate(t,v),bad=issues.filter(i=>i.s==='bad').length,warn=issues.length-bad;
+  const head=[{s:ok?'good':'bad',t:'JSON syntax',d:ok?'Valid JSON. Special characters are escaped for you.':'The output is not valid JSON.'}];
+  if(!issues.length)head.push({s:'good',t:'Fields',d:'All required and recommended fields are filled in.'});
+  $('#checks').innerHTML=checksHTML(head.concat(issues));
+  $('#score').textContent=bad?bad+' to fix':warn?warn+' to check':'Ready to copy';$('#score').className='pill '+(bad?'bad':warn?'warn':'good');
+  $('#out').textContent='<script type="application/ld+json">\n'+json.replace(/<\//g,'<\\/')+'\n<\/script>';
+  $('#exTag').hidden=state.touched||!Object.keys(v).length;
+  save('schema-gen',state);
+}
+function pick(t){state.type=t;drawTypes();drawForm();render()}
+$('#types').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.t)});
+$('#fillEx').addEventListener('click',()=>{state.vals[state.type]=exVals(state.type);state.touched=false;drawForm();render()});
+$('#clear').addEventListener('click',()=>{state.vals[state.type]={};state.touched=true;drawForm();render()});
+$('#copy').addEventListener('click',e=>copyText(e.currentTarget,$('#out').textContent));
+pick(state.type);
+</script></body></html>
