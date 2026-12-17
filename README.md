@@ -122,6 +122,18 @@ Calculators, checkers and generators. They start empty, use placeholder examples
 
 - [The local microsite network](case-studies/local-microsite-network.md): one small site per keyword cluster, each with its own lead funnel, run by a weekly Claude routine.
 
+## Prompt library
+
+The actual prompts behind the eight tools that ask Claude to write something, each with its placeholders and a note on why it is worded that way: [prompts/](prompts).
+
+## Starter template
+
+One blank, working tool page and the rules every tool here follows, so you can build your own without writing code: [template/](template).
+
+## Claude skills
+
+The skills I use with Claude for SEO, LinkedIn, local listings, accessibility and mobile work are in a separate repository: [claude-skills](https://github.com/edmagdajr/claude-skills).
+
 ## How these were built
 
 1. Start from a real need and a named user.
