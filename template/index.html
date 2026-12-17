@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 1. NAME IT. The title is what people see in the tab and in search. -->
+<title>Your Tool Name</title>
+<meta name="description" content="One or two sentences saying what this tool does and who it is for.">
+<style>
+/* 2. COLORS. Change --accent and --soft to give the tool its own look. Everything else follows. */
+:root{
+  --bg:#f2f4f8;--panel:#fff;--ink:#0f1a2c;--muted:#566176;--line:#d7dde8;
+  --accent:#1846e8;--accent-ink:#fff;--soft:#e8edfb;
+  --good:#0c7347;--bad:#bd2727;
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --bg:#0b111c;--panel:#141c2b;--ink:#e9eef8;--muted:#9aa6bb;--line:#2a3549;
+  --accent:#7f9cff;--accent-ink:#0b111c;--soft:#1c2740;--good:#5fd39b;--bad:#ff8a8a}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px 20px 40px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.kicker{margin:0;font:600 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{margin:4px 0 6px;font-size:clamp(28px,4.4vw,40px);line-height:1.05;letter-spacing:-.02em}
+h2{margin:0;font:600 13px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lede{margin:0;color:var(--muted);max-width:68ch}
+/* One column on a phone, inputs left and results right from 880px. */
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:880px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.field{display:flex;flex-direction:column;gap:5px}
+label{font-size:13px;font-weight:500;color:var(--muted)}
+input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 11px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;font-size:14px;font-weight:600;min-height:44px;cursor:pointer;border-radius:7px;padding:10px 14px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+button.ghost{background:transparent;color:var(--accent)}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tile{background:var(--soft);border-radius:8px;padding:14px}
+.tile small{display:block;color:var(--muted);font-size:12px}
+.tile b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile.good b{color:var(--good)}.tile.bad b{color:var(--bad)}
+.note{margin:0;color:var(--muted);font-size:14px}
+footer{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your collection · runs in your browser</p>
+    <h1>Your Tool Name</h1>
+    <!-- 3. THE PROMISE. One or two sentences: what goes in, what comes out. -->
+    <p class="lede">Say what the person enters and what they get back. This example works out profit and margin from a price and a cost.</p>
+  </header>
+
+  <main class="grid">
+    <section class="panel" aria-label="Your numbers">
+      <h2>Your numbers</h2>
+      <!-- 4. INPUTS. Fields start empty. The placeholder shows the format, never a real answer. -->
+      <div class="field"><label for="price">Price you charge</label><input id="price" inputmode="decimal" placeholder="e.g. 100" autocomplete="off"></div>
+      <div class="field"><label for="cost">What it costs you</label><input id="cost" inputmode="decimal" placeholder="e.g. 60" autocomplete="off"></div>
+      <div class="row">
+        <button class="ghost" id="sample" type="button">Load sample data</button>
+        <button class="ghost" id="clear" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Result" aria-live="polite">
+      <h2>Result</h2>
+      <div class="tiles" id="tiles"></div>
+      <p class="note" id="note"></p>
+      <div class="row"><button id="copy" type="button">Copy result</button></div>
+    </section>
+  </main>
+
+  <!-- 7. SIGN IT. Replace with your own name and link. -->
+  <footer><span>Built by Your Name</span><span>More at <a href="https://example.com">example.com</a></span></footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const FIELDS = ['price', 'cost'];          // every input id, in order
+const SAMPLE = { price: '100', cost: '60' }; // made-up numbers, loaded only on request
+const KEY = 'your-tool-name.v1';           // change this so tools do not share saved data
+
+// Saving is a convenience. Storage can be unavailable, so every use is wrapped.
+function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+
+const num = id => { const n = parseFloat($('#' + id).value.replace(/[$,\s]/g, '')); return isFinite(n) ? n : null; };
+const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// 5. THE MATH. Replace this function with your own. Return tiles and one plain sentence.
+function calculate(){
+  const price = num('price'), cost = num('cost');
+  if (price === null || cost === null) return { tiles: [], note: 'Enter both numbers to see the result.' };
+  if (price <= 0) return { tiles: [], note: 'The price has to be more than zero.' };
+  const profit = price - cost, margin = profit / price * 100;
+  return {
+    tiles: [['Profit per sale', money(profit), profit >= 0 ? 'good' : 'bad'], ['Margin', margin.toFixed(1) + '%', profit >= 0 ? 'good' : 'bad']],
+    note: profit >= 0 ? 'You keep ' + money(profit) + ' of every ' + money(price) + ' sale.' : 'You lose ' + money(-profit) + ' on every sale at this price.'
+  };
+}
+
+// 6. SHOW IT. Runs after every keystroke.
+let last = '';
+function render(){
+  const r = calculate();
+  $('#tiles').innerHTML = r.tiles.map(t => '<div class="tile ' + t[2] + '"><small>' + esc(t[0]) + '</small><b>' + esc(t[1]) + '</b></div>').join('');
+  $('#note').textContent = r.note;
+  last = r.tiles.map(t => t[0] + ': ' + t[1]).join('\n');
+  $('#copy').hidden = !r.tiles.length;
+  const v = {}; FIELDS.forEach(id => v[id] = $('#' + id).value); save(v);
+}
+
+const saved = load();
+FIELDS.forEach(id => { $('#' + id).value = saved[id] || ''; $('#' + id).addEventListener('input', render); });
+$('#sample').addEventListener('click', () => { FIELDS.forEach(id => $('#' + id).value = SAMPLE[id]); render(); });
+$('#clear').addEventListener('click', () => { FIELDS.forEach(id => $('#' + id).value = ''); render(); $('#' + FIELDS[0]).focus(); });
+$('#copy').addEventListener('click', e => {
+  const b = e.currentTarget, old = b.textContent, done = m => { b.textContent = m; setTimeout(() => b.textContent = old, 1600); };
+  if (navigator.clipboard) navigator.clipboard.writeText(last).then(() => done('Copied'), () => done('Copy failed')); else done('Copy failed');
+});
+render();
+</script>
+</body>
+</html>
