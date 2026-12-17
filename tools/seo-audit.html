@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SEO Audit</title>
-<link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="An on-page SEO audit. Paste a page's HTML source and an optional target keyword to get a 0 to 100 score, a letter grade and a prioritized fix list covering the title and meta description in pixels, headings, content length, image alt text, links, canonical and mobile tags, social tags, structured data and keyword placement. Also called a page SEO checker or site audit.">
+<title>Website SEO and AEO Audit</title>
+<meta name="claude:search" content="A website audit for search engines and AI answer engines. Type a page address, open it from the link, and paste the page once to get an on-page SEO score, an AI answer readiness score, a heading outline, keyword density and a fix list ranked by impact. Titles and descriptions are measured in pixels. Light two-column layout with tabs for each goal. Also called an SEO checker, GEO audit, AEO audit, H1 checker or keyword density checker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>:root{
   /* layout: inputs on the left, live result on the right from 880px; one column below */
@@ -101,6 +100,31 @@ pre.out.tall{max-height:640px}
 .doc{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px;font-size:15px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
 .doc h3{margin:8px 0 0;font:700 19px/1.2 var(--display)}.doc h4{margin:8px 0 0;font:600 12.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.doc p{margin:0}.doc ul{margin:0;padding-left:20px}
 td.win{color:var(--good);font-weight:600}td.lose{color:var(--bad)}
+
+.rws{display:flex;flex-direction:column;gap:6px;overflow-x:auto;padding:2px 2px 4px;margin:0 -2px}
+.rhead,.rrow{display:grid;grid-template-columns:var(--cols) 30px;gap:6px}
+.rbody{display:flex;flex-direction:column;gap:6px}
+.rhead span{font:700 10.5px/1.25 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);align-self:end;overflow-wrap:anywhere}
+.rrow input{min-width:0;width:100%;padding:9px 10px}.rrow input.num{font-variant-numeric:tabular-nums}
+.rx{padding:0;width:30px;height:auto;min-height:36px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:9px;font-size:17px;line-height:1}.rx:hover{color:var(--bad);border-color:var(--bad)}
+.radd{padding:7px 12px}
+.intk{display:flex;flex-direction:column;gap:12px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;position:relative;padding-left:34px;font-size:14.5px;line-height:1.75}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--accent);font:700 12.5px/24px var(--body);text-align:center}
+.steps li>b{font-weight:700}
+.steps .hint{display:block;line-height:1.45;margin-top:3px}
+.steps textarea{display:block;width:100%;min-height:74px;margin-top:6px;border-style:dashed;border-width:2px}
+kbd{display:inline-block;font:600 11.5px/1 var(--mono);padding:4px 6px;margin:0 2px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--bg);color:var(--ink);white-space:nowrap}
+a.go{display:inline-flex;margin:2px 0;line-height:1.2;align-items:center;gap:6px;padding:8px 13px;border-radius:11px;background:var(--accent);color:var(--accent-ink);font:600 14px/1.2 var(--body);text-decoration:none;overflow-wrap:anywhere}
+a.go:hover{filter:brightness(1.08)}
+.got{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+.got .gm{font-size:14px;flex:1;min-width:140px;overflow-wrap:anywhere}.got button{padding:7px 12px}
+details.more{border-top:1px solid var(--line);padding-top:12px}details.more>summary{cursor:pointer;font:600 14px/1.3 var(--body);color:var(--accent)}details.more[open]>summary{margin-bottom:12px}
+.otabs{display:flex;gap:6px;flex-wrap:wrap}.otabs button{padding:8px 13px}
+.outline{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.outline li{display:flex;gap:9px;align-items:baseline;overflow-wrap:anywhere}.outline .hx{flex:none;font:700 11px/1 var(--mono);padding:4px 6px;border-radius:6px;background:var(--soft);color:var(--accent)}.outline li.bad .hx{background:var(--badbg);color:var(--bad)}
+.how{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.how div{background:var(--bg);border-radius:10px;padding:13px;font-size:14px;display:flex;flex-direction:column;gap:4px}.how b{font-size:14.5px}
 :root{--accent:#0c7347;--soft:#e1f3ea}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#5fd39b;--soft:#12301f}}:root[data-theme="dark"]{--accent:#5fd39b;--soft:#12301f}:root{--display:"Manrope",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif}
 body{font-family:"Manrope",system-ui,sans-serif;padding:0;border-top:0}
 h1{font:500 clamp(34px,4.6vw,52px)/1.04 "Manrope",sans-serif;letter-spacing:-.04em;word-spacing:.1em}
@@ -135,16 +159,27 @@ footer{flex-direction:column;gap:14px;padding-top:22px}
 .col .checks li{background:transparent;border-radius:0;padding:12px 0 12px 14px;border-bottom:1px solid var(--line)}.col .checks{gap:0}
 
 @media(max-width:880px){body::before,body::after{position:absolute;width:100%;height:300px;bottom:auto}.wrap{display:flex;flex-direction:column}.top{padding:36px 20px 0}.grid{display:flex;flex-direction:column;gap:0}.grid>:first-child{margin:22px 20px}.grid>.col{padding:8px 20px 24px}footer{margin:0 20px 28px;color:var(--muted);border-top-color:var(--line)}footer a{color:var(--accent)}}
-</style></head><body><div class="wrap">
-<header class="top"><p class="kicker">SEO & AEO · runs in your browser</p><h1>SEO Audit</h1><p class="lede">Paste one page's HTML source for a scored on-page audit. Titles and descriptions are measured in pixels, the way Google truncates them.</p></header>
+.sprev{background:var(--bg);border-radius:10px;padding:14px}
+.kwt td:first-child{overflow-wrap:anywhere}
+.src{font:700 10.5px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}</style></head><body><div class="wrap">
+<header class="top"><p class="kicker">SEO & AEO · runs in your browser</p><h1>Website SEO and AEO Audit</h1><p class="lede">Type a page address, open it from the link and paste it once. One paste feeds every tab: on-page SEO, headings, keywords, and how ready the page is for AI answers.</p></header>
 <main class="grid"><section class="panel" aria-label="Your page"><div class="row sb"><h2>Your page</h2><span class="tag" id="exTag">Sample data</span></div>
-<div class="field"><label for="html">Page HTML source</label><textarea id="html" rows="14" style="font-family:var(--mono);font-size:12.5px"></textarea></div>
-<div class="field"><label for="kw">Target keyword (optional)</label><input type="text" id="kw"></div>
-<p class="note">To get a page's source, open it, choose View Page Source, select all and copy.</p>
-<div class="row"><button class="ghost" id="reset" type="button">Load sample data</button><button class="ghost" id="clear" type="button">Clear</button></div></section>
+<div id="pg"></div>
+<div class="field"><label for="kw">Keyword you want this page to rank for (optional)</label><input type="text" id="kw" placeholder="e.g. emergency plumber"></div>
+<details class="more" id="aimore"><summary>Add robots.txt and llms.txt for the AI crawler checks</summary>
+<div id="rb"></div>
+<label class="check" style="margin-top:12px"><input type="checkbox" id="llms"> The site has an llms.txt file <a id="llmsa" target="_blank" rel="noopener" hidden>Check ↗</a></label></details>
+<p class="note">Nothing you paste leaves your browser. This page cannot download a website for you, which is why it asks for one copy and paste.</p>
+<div class="row"><button class="ghost" id="sample" type="button">Load sample data</button><button class="ghost" id="clear" type="button">Clear</button></div></section>
 <div class="col">
-<section class="panel" aria-label="Score"><h2>Score</h2><div class="tiles" id="score"></div></section>
-<section class="panel" aria-label="Fix list"><h2>Fix list</h2><ul class="checks" id="checks"></ul></section>
+<section class="panel" aria-label="Goal"><div class="otabs" id="tabs" role="group" aria-label="What to check"></div>
+<div id="v-over"><div class="tiles" id="o-t"></div><div class="how" id="o-how"></div><h2 id="o-h" style="margin-top:6px">Fix these first</h2><ul class="checks" id="o-c"></ul></div>
+<div id="v-seo" hidden><div class="tiles" id="s-t"></div><div class="sprev" id="s-p"></div><div id="s-m1" class="meter"></div><div id="s-m2" class="meter"></div><ul class="checks" id="s-c"></ul></div>
+<div id="v-head" hidden><div class="tiles" id="h-t"></div><ul class="checks" id="h-c"></ul><h2>Outline, in page order</h2><ul class="outline" id="h-o"></ul></div>
+<div id="v-kw" hidden><div class="tiles" id="k-t"></div><div class="row sb"><h2>Phrases that repeat</h2><div class="tabs" id="k-n" role="group" aria-label="Phrase length"><button class="ghost" data-n="1" type="button">1 word</button><button class="ghost" data-n="2" type="button">2 words</button><button class="ghost" data-n="3" type="button">3 words</button></div></div>
+<div class="scroll"><table class="kwt"><thead><tr><th>Phrase</th><th class="n">Uses</th><th class="n">Density</th><th>Reads as</th></tr></thead><tbody id="k-r"></tbody></table></div><p class="note">Density is uses times words in the phrase, divided by all words. Under 3% is comfortable and over 5% reads as stuffing. These are editing guides, not rules a search engine enforces.</p></div>
+<div id="v-ai" hidden><div class="tiles" id="a-t"></div><ul class="checks" id="a-c"></ul></div>
+</section>
 </div></main>
 <footer><span class="sig"><b class="mono">EM</b><span>Built by Ed Magda Jr.<small>Growth Marketing Leader Who Builds With Claude</small></span></span><span>More free tools at <a href="https://claude.ai/u/digitalmarketer">claude.ai/u/digitalmarketer</a></span></footer>
 </div>
@@ -190,23 +225,46 @@ const fmt$=(n,d=0)=>isFinite(n)?(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-
 const fmtN=(n,d=0)=>isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'n/a';
 const fmtP=(n,d=1)=>isFinite(n)?n.toFixed(d)+'%':'n/a';
 const fmtX=n=>isFinite(n)?n.toFixed(2)+'x':'n/a';
-const isText=k=>k==='t'||k==='ta'||(k||'').startsWith('sel:');
-// defs: [id,label,sample,kind,hint]  kind: '$' '%' 'n' 't' 'ta' 'sel:a|b'. Fields start empty; the sample shows as a placeholder.
+const isRows=k=>(k||'').startsWith('rows:');
+const isText=k=>k==='t'||k==='ta'||(k||'').startsWith('sel:')||isRows(k);
+// defs: [id,label,sample,kind,hint]  kind: '$' '%' 'n' 't' 'ta' 'sel:a|b' 'rows:<sep>:Col;Col$;Col#'. Fields start empty; the sample shows as a placeholder.
+// A rows field is a small table with one input per column. Its value is still one line per row, cells joined by the separator, so each tool reads it as before.
+function rowSpec(kind){const sep=kind[5],cols=kind.slice(7).split(';').map(c=>{const m=c.match(/^(.*?)([$%#])?$/);return{name:m[1],num:!!m[2],unit:m[2]==='$'?' ($)':m[2]==='%'?' (%)':''}});return{sep,cols,join:sep===','?', ':' | '}}
+function rowParse(str,sp){return String(str||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const c=l.split(sp.sep).map(x=>x.trim());return sp.cols.map((_,i)=>i===sp.cols.length-1?c.slice(i).join(sp.join).trim():(c[i]||''))})}
+function rowGrid(id,sp,sample){
+  const box=$('#g-'+id),hid=$('#i-'+id),ex=rowParse(sample,sp),clean=(v,c)=>c.num?v.replace(/[$,%\s]/g,''):v.split(sp.sep).join(' ').trim();
+  const rowHTML=(cells,n)=>'<div class="rrow">'+sp.cols.map((c,i)=>'<input type="text" value="'+esc(cells[i]||'')+'" placeholder="'+esc(ex.length?(ex[n%ex.length][i]||''):'')+'" aria-label="'+esc(c.name)+', row '+(n+1)+'"'+(c.num?' inputmode="decimal" class="num"':'')+'>').join('')+'<button type="button" class="rx" aria-label="Remove row '+(n+1)+'">&times;</button></div>';
+  const read=()=>[...box.querySelectorAll('.rrow')].map(r=>[...r.querySelectorAll('input')].map((e,i)=>clean(e.value,sp.cols[i])));
+  const write=()=>{hid.value=read().filter(r=>r.some(Boolean)).map(r=>r.join(sp.join).replace(/[\s|,]+$/,'')).join('\n')};
+  const draw=rows=>{while(rows.length<3)rows.push([]);box.querySelector('.rbody').innerHTML=rows.map(rowHTML).join('')};
+  box.style.setProperty('--cols',sp.cols.map(c=>c.num?'minmax(78px,1fr)':'minmax(120px,1.7fr)').join(' '));
+  box.addEventListener('input',write);
+  box.addEventListener('click',e=>{const x=e.target.closest('.rx');if(!x)return;const rows=read();rows.splice([...box.querySelectorAll('.rrow')].indexOf(x.closest('.rrow')),1);draw(rows);write();hid.dispatchEvent(new Event('input',{bubbles:true}))});
+  box.addEventListener('paste',e=>{const t=(e.clipboardData||{getData:()=>''}).getData('text');if(!/[\n\t]/.test(t.trim()))return;e.preventDefault();
+    const inp=e.target.closest('input'),rows=read(),r0=inp?[...box.querySelectorAll('.rrow')].indexOf(inp.closest('.rrow')):0,c0=inp?[...inp.parentNode.querySelectorAll('input')].indexOf(inp):0;
+    t.trim().split(/\r?\n/).forEach((line,k)=>{const cells=line.includes('\t')?line.split('\t'):line.split(sp.sep);if(!rows[r0+k])rows[r0+k]=[];cells.forEach((v,j)=>{if(c0+j<sp.cols.length)rows[r0+k][c0+j]=clean(v.trim(),sp.cols[c0+j])})});
+    draw(rows);write();hid.dispatchEvent(new Event('input',{bubbles:true}))});
+  $('#a-'+id).addEventListener('click',()=>{const rows=read();rows.push([]);draw(rows);const ins=box.querySelectorAll('.rrow:last-child input');if(ins[0])ins[0].focus()});
+  const sync=()=>draw(rowParse(hid.value,sp));sync();return sync;
+}
 function mkInputs(sel,defs,key,render){
-  const el=$(sel),saved=load(key)||{},isSel=d=>(d[3]||'').startsWith('sel:');
+  const el=$(sel),saved=load(key)||{},isSel=d=>(d[3]||'').startsWith('sel:'),syncs=[];
   el.innerHTML=defs.map(d=>{const id=d[0],kind=d[3]||'n',v=saved[id]!==undefined?saved[id]:(isSel(d)?d[2]:''),p=esc(String(d[2]));
+    if(isRows(kind)){const sp=rowSpec(kind);return '<div class="field wide"><span class="lab" id="l-'+id+'">'+esc(d[1])+'</span><textarea id="i-'+id+'" hidden>'+esc(v)+'</textarea><div class="rws" id="g-'+id+'" role="group" aria-labelledby="l-'+id+'"><div class="rhead">'+sp.cols.map(c=>'<span>'+esc(c.name+c.unit)+'</span>').join('')+'<span></span></div><div class="rbody"></div></div><div class="row"><button class="ghost radd" id="a-'+id+'" type="button">+ Add a row</button>'+(d[4]?'<span class="hint">'+esc(d[4])+'</span>':'')+'</div></div>'}
     const lab='<label for="i-'+id+'">'+esc(d[1])+(kind==='$'?' ($)':kind==='%'?' (%)':'')+'</label>';
     const inp=kind==='ta'?'<textarea id="i-'+id+'" rows="'+(d[4]||5)+'" placeholder="'+p+'">'+esc(v)+'</textarea>':isSel(d)?'<select id="i-'+id+'">'+kind.slice(4).split('|').map(o=>'<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>':'<input type="text" id="i-'+id+'" value="'+esc(v)+'" placeholder="e.g. '+p+'"'+(kind==='t'?'':' inputmode="decimal"')+'>';
     return '<div class="field'+(kind==='ta'?' wide':'')+'">'+lab+inp+(d[4]&&kind!=='ta'?'<span class="hint">'+esc(d[4])+'</span>':'')+'</div>'}).join('');
+  defs.forEach(d=>{if(isRows(d[3]))syncs.push(rowGrid(d[0],rowSpec(d[3]),d[2]))});
   const raw=()=>{const o={};defs.forEach(d=>o[d[0]]=$('#i-'+d[0]).value);return o};
   const get=()=>{const o=raw();defs.forEach(d=>{if(!isText(d[3]||'n'))o[d[0]]=parseFloat(String(o[d[0]]).replace(/[$,%\s]/g,''))||0});return o};
   const tag=$('#exTag');if(tag)tag.hidden=true;
   const go=()=>{try{render(get())}catch(e){console.error(e)}};
   el.addEventListener('input',()=>{save(key,raw());if(tag)tag.hidden=true;go()});
   el.addEventListener('change',()=>{save(key,raw());go()});
-  const setAll=(fn,show)=>{defs.forEach(d=>{$('#i-'+d[0]).value=fn(d)});save(key,raw());if(tag)tag.hidden=!show;go()};
+  const setAll=(fn,show)=>{defs.forEach(d=>{$('#i-'+d[0]).value=fn(d)});syncs.forEach(f=>f());save(key,raw());if(tag)tag.hidden=!show;go()};
   const rb=$('#reset');if(rb)rb.addEventListener('click',()=>setAll(d=>isSel(d)?d[2]:'',false));
   const sb=$('#sample');if(sb)sb.addEventListener('click',()=>setAll(d=>d[2],true));
+  get.set=(id,v)=>{$('#i-'+id).value=v;syncs.forEach(f=>f());save(key,raw());if(tag)tag.hidden=true;go()};
   go();return get;
 }
 function tiles(sel,list){$(sel).innerHTML=list.map(t=>'<div class="tile '+(t[2]||'')+'"><span>'+esc(t[0])+'</span><b>'+esc(t[1])+'</b>'+(t[3]?'<em>'+esc(t[3])+'</em>':'')+'</div>').join('')}
@@ -227,7 +285,7 @@ function showScore(list){const s=scoreOf(list);tiles('#score',[['Score',s+' / 10
 const STOPW=new Set("a an and are as at be been but by can do for from had has have he her his how i if in into is it its just me my no not of on or our out she so than that the their them then there these they this to up us was we were what when which who will with would you your about after all also any because could did each few more most other over some such only own same too very s t don now am being both during further here itself once under until while again against between does doing down having off above below through where why nor should".split(' '));
 const toks=t=>(t.toLowerCase().match(/[a-z0-9]+(?:['’][a-z]+)?/g)||[]);
 function ngrams(tok,n){const m=new Map();for(let i=0;i+n<=tok.length;i++){const g=tok.slice(i,i+n);if(n===1){if(STOPW.has(g[0])||g[0].length<3)continue}else if(STOPW.has(g[0])||STOPW.has(g[n-1]))continue;const k=g.join(' ');m.set(k,(m.get(k)||0)+1)}return m}
-function analyzeHTML(html){
+function analyzeHTML(html,base){
   const doc=new DOMParser().parseFromString(html,'text/html'),q=s=>[...doc.querySelectorAll(s)];
   const meta=n=>{const m=q('meta').find(e=>(e.getAttribute('name')||e.getAttribute('property')||'').toLowerCase()===n);return m?(m.getAttribute('content')||'').trim():''};
   const tEl=doc.querySelector('title'),title=tEl?tEl.textContent.trim():'';
@@ -235,9 +293,9 @@ function analyzeHTML(html){
   const types=[];let ldErr=0,ld=q('script[type="application/ld+json"]');
   ld.forEach(s=>{try{const walk=o=>{if(Array.isArray(o))o.forEach(walk);else if(o&&typeof o==='object'){if(o['@type'])[].concat(o['@type']).forEach(t=>types.push(String(t)));Object.values(o).forEach(walk)}};walk(JSON.parse(s.textContent))}catch(e){ldErr++}});
   const can=doc.querySelector('link[rel="canonical"]'),canonical=can?(can.getAttribute('href')||''):'';
-  let host='';try{host=new URL(canonical).host}catch(e){}
+  let host='';try{host=new URL(canonical).host}catch(e){}if(!host&&base)host=base;const bh=h=>h.replace(/^www\./,'');
   const links=q('a[href]').map(a=>a.getAttribute('href')||'').filter(h=>h&&!/^(#|mailto:|tel:|javascript:)/i.test(h));
-  const external=links.filter(h=>{if(!/^https?:\/\//i.test(h))return false;try{return !host||new URL(h).host!==host}catch(e){return true}}).length;
+  const external=links.filter(h=>{if(!/^https?:\/\//i.test(h))return false;try{return !host||bh(new URL(h).host)!==bh(host)}catch(e){return true}}).length;
   const imgs=q('img'),noAlt=imgs.filter(i=>!(i.getAttribute('alt')||'').trim()).length;
   const paras=q('p').map(p=>p.textContent.trim().split(/\s+/).filter(Boolean).length).filter(n=>n>0);
   const lists=q('main ul,main ol,article ul,article ol,table').length||q('ul,ol,table').filter(e=>!e.closest('nav,header,footer')).length;
@@ -268,36 +326,151 @@ const AI_BOTS=[['GPTBot','OpenAI','Model training'],['OAI-SearchBot','OpenAI','C
 const SC='<scr'+'ipt type="application/ld+json">',SE='</scr'+'ipt>';
 const EX_PAGE='<!DOCTYPE html>\n<html lang="en">\n<head>\n<title>Emergency Plumber in Anytown | Example Plumbing Co.</title>\n<meta name="description" content="Burst pipe or backed-up drain? Licensed Anytown plumbers at your door in under an hour, day or night. Upfront pricing. Call now for a free quote.">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="canonical" href="https://www.example.com/emergency-plumber/">\n'+SC+'{"@context":"https://schema.org","@type":"LocalBusiness","name":"Example Plumbing Co.","telephone":"+1-555-555-0100","address":{"@type":"PostalAddress","addressLocality":"Anytown","addressRegion":"ST"}}'+SE+'\n</head>\n<body>\n<header><nav><a href="/">Home</a> <a href="/services/">Services</a> <a href="/contact/">Contact</a></nav></header>\n<main>\n<h1>Emergency Plumber in Anytown</h1>\n<p>Example Plumbing Co. sends a licensed plumber to homes across the Anytown area at any hour. Most calls are answered in under sixty minutes, and you get a written price before work starts.</p>\n<img src="/van.jpg" alt="Example Plumbing Co. service van in Anytown">\n<img src="/team.jpg">\n<h2>What counts as a plumbing emergency?</h2>\n<p>A burst pipe, a sewer backup, a failed water heater or any leak you cannot stop by closing a valve. If water is reaching floors, walls or wiring, treat it as urgent.</p>\n<h2>How much does an emergency plumber cost?</h2>\n<p>Most after-hours repairs in Anytown fall between $180 and $450. The price depends on the part that failed and how hard it is to reach.</p>\n<ul><li>Burst pipe repair</li><li>Water heater replacement</li><li>Sewer line clearing</li></ul>\n<h2>Areas we serve</h2>\n<p>Anytown, Nearby Town, Westside and Eastside. See our <a href="/services/">full service list</a> or <a href="/contact/">request a quote</a>.</p>\n</main>\n<footer><p>Example Plumbing Co., 123 Main St, Anytown</p></footer>\n</body>\n</html>';
 const EX_COMP='<!DOCTYPE html>\n<html lang="en">\n<head>\n<title>24 Hour Plumber Anytown | Rival Plumbing Co.</title>\n<meta name="description" content="Rival Plumbing Co. offers 24 hour plumbing repair in Anytown and the surrounding county. Family owned since 1998. Flat-rate pricing, licensed and insured, with a two-year workmanship warranty.">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta property="og:title" content="24 Hour Plumber Anytown">\n<meta property="og:image" content="https://www.example.org/og.jpg">\n<link rel="canonical" href="https://www.example.org/24-hour-plumber/">\n'+SC+'{"@context":"https://schema.org","@graph":[{"@type":"Plumber","name":"Rival Plumbing Co."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you charge extra at night?","acceptedAnswer":{"@type":"Answer","text":"No. Our flat rate is the same at any hour."}}]}]}'+SE+'\n</head>\n<body>\n<main>\n<h1>24 Hour Plumber in Anytown</h1>\n<p>Rival Plumbing Co. has repaired pipes, drains and water heaters in Anytown since 1998. Our flat-rate pricing means the quote you approve is the bill you pay, with a two-year warranty on workmanship.</p>\n<h2>Do you charge extra at night?</h2>\n<p>No. Our flat rate is the same at any hour, including weekends and holidays.</p>\n<h2>How fast can a plumber get here?</h2>\n<p>Average arrival time is 45 minutes inside Anytown city limits.</p>\n<h2>Drain cleaning and sewer repair</h2>\n<p>We clear clogged drains with hydro jetting and inspect sewer lines by camera before recommending a repair. <a href="/drain-cleaning/">Drain cleaning</a> <a href="/sewer-repair/">Sewer repair</a> <a href="/water-heaters/">Water heaters</a> <a href="/reviews/">Reviews</a></p>\n<h3>Tankless water heater installation</h3>\n<p>We install and service tankless water heater systems from every major brand.</p>\n<img src="/crew.jpg" alt="Rival Plumbing Co. crew"><img src="/truck.jpg" alt="Rival Plumbing Co. truck">\n<table><tr><th>Service</th><th>Flat rate</th></tr><tr><td>Drain cleaning</td><td>$149</td></tr></table>\n</main>\n</body>\n</html>';
+// Page intake. A page on claude.ai cannot download another website, so the visitor brings it over:
+// type the address, open it from the link, copy, paste once. The paste is read in the browser and never leaves it.
+const MAC=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||''),TOUCH=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+const KEY=k=>'<kbd>'+(MAC?'⌘':'Ctrl')+'</kbd><kbd>'+k+'</kbd>',SRCKEY=MAC?'<kbd>⌥</kbd><kbd>⌘</kbd><kbd>U</kbd>':'<kbd>Ctrl</kbd><kbd>U</kbd>';
+function normUrl(v){v=(v||'').trim();if(!v)return null;if(!/^https?:\/\//i.test(v))v='https://'+v;try{const u=new URL(v);return /^https?:$/.test(u.protocol)&&u.hostname.includes('.')?u:null}catch(e){return null}}
+const bareHost=h=>(h||'').replace(/^www\./,'');
+const looksSource=t=>/<!doctype|<html[\s>]|<head[\s>]|<title[\s>]|<meta\s/i.test(t);
+// o: {key, kind:'page'|'robots'|'sitemap'|'text', label, base:()=>URL|null (hides the address field), onChange}
+function intake(sel,o){
+  const el=$(sel),id=o.key,st=Object.assign({url:'',src:'',mode:''},load('in-'+o.key)||{}),kind=o.kind||'page';
+  const what={page:'page',robots:'robots.txt file',sitemap:'sitemap'}[kind],file={robots:'/robots.txt',sitemap:'/sitemap.xml'}[kind];
+  const how=kind==='page'?(TOUCH?'Press and hold on the page, choose <b>Select all</b>, then <b>Copy</b>. That covers the content checks. Title, description and schema checks need the page source, which is easier from a computer.'
+      :'Press '+SRCKEY+' on the page to see its source, then '+KEY('A')+' and '+KEY('C')+'. <span class="hint">In a hurry? Skip the first shortcut and copy the page itself. You get the content checks, without the title, description and schema checks.</span>')
+    :kind==='sitemap'?(TOUCH?'Press and hold, choose <b>Select all</b>, then <b>Copy</b>.':'Press '+SRCKEY+' to see the raw file, then '+KEY('A')+' and '+KEY('C')+'.')
+    :(TOUCH?'Press and hold, choose <b>Select all</b>, then <b>Copy</b>.':'Press '+KEY('A')+' then '+KEY('C')+'.');
+  el.classList.add('intk');
+  el.innerHTML=(o.base?'':'<div class="field"><label for="u-'+id+'">'+esc(o.label||'Page address')+'</label><input type="url" id="u-'+id+'" inputmode="url" autocomplete="off" spellcheck="false" placeholder="e.g. '+(kind==='page'?'https://www.example.com/services/':'www.example.com')+'"></div>')+
+   '<ol class="steps" id="st-'+id+'"><li><b>Open it.</b> <a class="go" id="o-'+id+'" target="_blank" rel="noopener"></a><span class="hint" id="oh-'+id+'"></span></li><li><b>Copy it.</b> '+how+'</li><li><b>Paste it here.</b><textarea id="s-'+id+'" rows="3" spellcheck="false" aria-label="Paste the '+what+' here" placeholder="Click here, then paste ('+(TOUCH?'press and hold, Paste':(MAC?'⌘':'Ctrl')+' V')+')"></textarea></li></ol>'+
+   '<div class="got" id="k-'+id+'" hidden><span class="pill good">Loaded</span><span class="gm" id="m-'+id+'"></span><button class="ghost" type="button" id="r-'+id+'">Replace</button></div>';
+  const U=o.base?null:$('#u-'+id),T=$('#s-'+id);
+  const url=()=>o.base?o.base():normUrl(st.url);
+  const target=()=>{const u=url();return u?(file?u.origin+file:u.href):''};
+  function paint(){
+    const t=target(),a=$('#o-'+id),u=url();
+    if(t){a.href=t;a.textContent='Open '+(file?bareHost(u.hostname)+file:bareHost(u.hostname)+(u.pathname.length>1?u.pathname:''))+' ↗';a.hidden=false;$('#oh-'+id).textContent=''}
+    else{a.hidden=true;a.removeAttribute('href');$('#oh-'+id).textContent=o.base?'Add the page address above first.':(st.url.trim()?'That does not look like a web address yet.':'Type the address above and the link appears here.')}
+    const has=!!st.src.trim();$('#st-'+id).hidden=has;$('#k-'+id).hidden=!has;
+    if(has){const kb=Math.max(1,Math.round(st.src.length/1024));$('#m-'+id).textContent=(o.describe?o.describe(st):({source:'Page source',visible:'Visible page',text:'Text'}[st.mode]||'File'))+' · '+kb.toLocaleString('en-US')+' KB'+(u?' · '+bareHost(u.hostname):'')}
+  }
+  const keep=()=>{save('in-'+o.key,{url:st.url,src:st.src.length<1200000?st.src:'',mode:st.mode})};
+  const changed=()=>{keep();paint();if(o.onChange)o.onChange()};
+  const take=(txt,html)=>{if(kind!=='page'){st.src=txt;st.mode='file'}else if(looksSource(txt)){st.src=txt;st.mode='source'}else if(html&&/<(h[1-6]|p|a|li|img|div)\b/i.test(html)){st.src=html;st.mode='visible'}else{st.src=txt;st.mode=/<\s*(h[1-6]|p|div|body|main)\b/i.test(txt)?'visible':'text'}T.value='';changed()};
+  if(U){U.value=st.url;U.addEventListener('input',()=>{st.url=U.value;changed()})}
+  T.addEventListener('paste',e=>{const cd=e.clipboardData;if(!cd)return;e.preventDefault();take(cd.getData('text/plain')||'',cd.getData('text/html')||'')});
+  T.addEventListener('input',()=>{if(T.value.trim().length>20)take(T.value,'')});
+  $('#r-'+id).addEventListener('click',()=>{st.src='';st.mode='';changed();T.focus()});
+  paint();
+  return{get:()=>({url:url(),raw:st.url,src:st.src,mode:st.mode}),set:(u,s,m)=>{st.url=u||'';st.src=s||'';st.mode=s?(m||(kind==='page'?(looksSource(s)?'source':/<\s*(h[1-6]|p|div|body|main)\b/i.test(s)?'visible':'text'):'file')):'';if(U)U.value=st.url;changed()},repaint:paint};
+}
 
-function render(){
-  const html=$('#html').value,kw=$('#kw').value.trim().toLowerCase(),c=[];save('seoaudit',{html,kw:$('#kw').value});
-  if(!html.trim()){$('#score').innerHTML='';$('#checks').innerHTML=checksHTML([{s:'warn',t:'Nothing to audit',d:'Paste a page\'s HTML source to begin.'}]);return}
-  const a=analyzeHTML(html),add=(w,ok,t,good,bad,partial)=>c.push({w,s:ok===true?'good':ok==='warn'?'warn':'bad',t,d:ok===true?good:ok==='warn'?(partial||bad):bad});
+const TABS=[['over','Overview'],['seo','On-page SEO'],['head','Headings'],['kw','Keywords'],['ai','AI answers']];
+let tab='over',N=2;
+const old=load('seoaudit'),ui=load('siteaudit')||{kw:old?old.kw:'',llms:false};
+$('#kw').value=ui.kw||'';$('#llms').checked=!!ui.llms;$('#exTag').hidden=true;
+const NEED='Not checked. This needs the page source, so copy the page with the source shortcut to include it.';
+function scoreInto(ts,cs,list,label){const s=scoreOf(list),o={bad:0,warn:1,good:2};
+  tiles(ts,[[label,s+' / 100',gcls(s),'Grade '+grade(s)],['Passing',String(list.filter(c=>c.s==='good').length),'','of '+list.length+' checks'],['To fix',String(list.filter(c=>c.s==='bad').length),list.some(c=>c.s==='bad')?'bad':'good','highest impact first']]);
+  $(cs).innerHTML=checksHTML(list.slice().sort((a,b)=>o[a.s]-o[b.s]||(b.w||0)-(a.w||0)));return s}
+function seoChecks(a,kw,full){const c=[],add=(w,ok,t,good,bad,partial,head)=>{if(head&&!full){c.push({s:'warn',t,d:NEED});return}c.push({w,s:ok===true?'good':ok==='warn'?'warn':'bad',t,d:ok===true?good:ok==='warn'?(partial||bad):bad})};
   const tw=px(a.title,TITLE_FONT),dw=px(a.desc,DESC_FONT);
-  add(10,!a.title?false:tw>600||tw<200?'warn':true,'Title tag',tw+' px wide, inside the 600 px desktop limit.','No title tag.',tw>600?tw+' px wide. Google cuts titles near 600 px.':'Only '+tw+' px wide. Use the room to describe the page.');
-  add(8,!a.desc?false:dw>960||dw<400?'warn':true,'Meta description',dw+' px wide, inside the 960 px desktop limit.','No meta description. Google will write its own.',dw>960?dw+' px wide, over the 960 px limit.':'Only '+dw+' px wide. Add more detail.');
-  add(9,a.h1s.length===1,'One H1','"'+(a.h1s[0]||{}).tx+'"',a.h1s.length?a.h1s.length+' H1 tags found. Keep one.':'No H1 tag found.');
+  add(10,!a.title?false:tw>600||tw<200?'warn':true,'Title tag',tw+' px wide, inside the 600 px desktop limit.','No title tag.',tw>600?tw+' px wide. Google cuts titles near 600 px.':'Only '+tw+' px wide. Use the room to describe the page.',1);
+  add(8,!a.desc?false:dw>960||dw<400?'warn':true,'Meta description',dw+' px wide, inside the 960 px desktop limit.','No meta description. Google will write its own.',dw>960?dw+' px wide, over the 960 px limit.':'Only '+dw+' px wide. Add more detail.',1);
+  add(9,a.h1s.length===1,'One H1','"'+(a.h1s[0]||{}).tx+'"',a.h1s.length?a.h1s.length+' H1 headings found. Keep one.':'No H1 heading found.');
   let skip=0,prev=0;a.heads.forEach(h=>{if(prev&&h.lv>prev+1)skip++;prev=h.lv});
   add(5,a.h2s.length<2?(a.h2s.length?'warn':false):skip?'warn':true,'Heading structure',a.heads.length+' headings with no skipped levels.','No H2 headings. Break the page into sections.',skip?skip+' skipped heading level'+(skip===1?'':'s')+'. Step down one level at a time.':'Only one H2. Add section headings.');
   add(8,a.words>=300?true:a.words>=150?'warn':false,'Content length',fmtN(a.words)+' words of main content.','Only '+a.words+' words of main content.',a.words+' words. Most pages that rank carry 300 or more.');
   add(6,a.imgs===0||a.noAlt===0?true:a.noAlt/a.imgs<=0.2?'warn':false,'Image alt text',a.imgs?'All '+a.imgs+' images have alt text.':'No images to check.',a.noAlt+' of '+a.imgs+' images are missing alt text.',a.noAlt+' of '+a.imgs+' images are missing alt text.');
-  add(6,a.internal>=3?true:a.internal?'warn':false,'Internal links',a.internal+' internal links.','No internal links. Link to related pages so crawlers and readers can continue.','Only '+a.internal+' internal link'+(a.internal===1?'':'s')+'. Aim for at least three.');
-  add(7,!!a.canonical,'Canonical URL',a.canonical,'No canonical link tag.');
-  add(7,/width=device-width/.test(a.viewport),'Mobile viewport','The viewport tag is set for mobile.','No mobile viewport tag. The page will render zoomed out on phones.');
-  add(3,!!a.lang,'Language','lang="'+a.lang+'"','The html tag has no lang attribute.');
-  add(10,!/noindex/.test(a.robots),'Indexable','No noindex directive.','A robots meta tag says noindex. This page will not appear in search.');
-  add(4,a.ogTitle&&a.ogImage?true:a.ogTitle||a.ogImage?'warn':false,'Social tags','Open Graph title and image are set.','No Open Graph tags, so shared links get no preview card.','Open Graph is incomplete. Set both og:title and og:image.');
-  add(8,a.ldCount>0&&!a.ldErr,'Structured data','JSON-LD found: '+a.types.slice(0,5).join(', ')+'.',a.ldErr?'A JSON-LD block has a syntax error and is ignored.':'No structured data.');
+  add(6,a.internal>=3?true:a.internal?'warn':false,'Internal links',a.internal+' internal links.','No internal links found. Link to related pages so crawlers and readers can continue.','Only '+a.internal+' internal link'+(a.internal===1?'':'s')+'. Aim for at least three.');
+  add(7,!!a.canonical,'Canonical URL',a.canonical,'No canonical link tag.','',1);
+  add(7,/width=device-width/.test(a.viewport),'Mobile viewport','The viewport tag is set for mobile.','No mobile viewport tag. The page will render zoomed out on phones.','',1);
+  add(3,!!a.lang,'Language','lang="'+a.lang+'"','The html tag has no lang attribute.','',1);
+  add(10,!/noindex/.test(a.robots),'Indexable','No noindex directive.','A robots meta tag says noindex. This page will not appear in search.','',1);
+  add(4,a.ogTitle&&a.ogImage?true:a.ogTitle||a.ogImage?'warn':false,'Social tags','Open Graph title and image are set.','No Open Graph tags, so shared links get no preview card.','Open Graph is incomplete. Set both og:title and og:image.',1);
+  add(8,a.ldCount>0&&!a.ldErr,'Structured data','JSON-LD found: '+a.types.slice(0,5).join(', ')+'.',a.ldErr?'A JSON-LD block has a syntax error and is ignored.':'No structured data.','',1);
   if(kw){const inc=s=>s.toLowerCase().includes(kw),first=a.text.split(' ').slice(0,100).join(' ');
-    add(4,inc(a.title),'Keyword in title','The title contains "'+kw+'".','The title does not contain "'+kw+'".');
+    add(4,inc(a.title),'Keyword in title','The title contains "'+kw+'".','The title does not contain "'+kw+'".','',1);
     add(3,a.h1s.some(h=>inc(h.tx)),'Keyword in H1','The H1 contains the keyword.','The H1 does not contain "'+kw+'".');
-    add(2,inc(a.desc),'Keyword in description','The description contains the keyword, so Google will bold it.','The description does not contain "'+kw+'".');
+    add(2,inc(a.desc),'Keyword in description','The description contains the keyword, so Google will bold it.','The description does not contain "'+kw+'".','',1);
     add(3,inc(first),'Keyword in opening','The keyword appears in the first 100 words.','The keyword does not appear in the first 100 words.')}
-  else c.push({s:'warn',t:'Keyword placement',d:'Add a target keyword to check the title, H1, description and opening.'});
-  showScore(c);
+  else c.push({s:'warn',t:'Keyword placement',d:'Add the keyword you want to rank for to check the title, H1, description and opening.'});
+  return c}
+function aiChecks(a,full,rb,llms){const c=[],T=a.types,has=(...n)=>T.some(t=>n.includes(t)),add=(w,ok,t,good,bad,partial,head)=>{if(head&&!full){c.push({s:'warn',t,d:NEED});return}c.push({w,s:ok===true?'good':ok==='warn'?'warn':'bad',t,d:ok===true?good:ok==='warn'?(partial||bad):bad})};
+  add(10,a.ldCount>0&&!a.ldErr,'Structured data','Found valid JSON-LD: '+T.slice(0,6).join(', ')+'.',a.ldErr?'A JSON-LD block has a syntax error, so engines ignore it entirely.':'No JSON-LD found. Structured data is the clearest way to tell a model what this page is.','',1);
+  add(7,has('Organization','LocalBusiness','Person','ProfessionalService','Store','Restaurant')||T.some(t=>/Business|Service$|Organization/.test(t)),'Entity markup','The page declares who is behind it.','Add Organization, LocalBusiness or Person markup so models can tie the content to a known entity.','',1);
+  add(5,has('FAQPage','Article','BlogPosting','HowTo','Product','Service','NewsArticle'),'Content markup','The content type is marked up.','Mark up the content itself: FAQPage, Article, HowTo, Product or Service.','',1);
+  add(9,a.qHeads.length>=2?true:a.qHeads.length===1?'warn':false,'Question headings',a.qHeads.length+' headings are phrased as questions people ask.','No headings are phrased as questions. Models match user questions to headings, so write some H2s the way a customer would ask.','Only one question-style heading. Add more of the questions customers ask.');
+  const ans=a.paras.filter(n=>n>=15&&n<=80).length;
+  add(8,ans>=3?true:ans>=1?'warn':false,'Answer-sized paragraphs',ans+' paragraphs are 15 to 80 words, short enough to quote whole.','No paragraph is a self-contained answer of 15 to 80 words. Lead each section with a direct answer.','Only '+ans+' paragraph'+(ans===1?' is':'s are')+' answer-sized. Open each section with a direct two or three sentence answer.');
+  add(5,a.lists>0,'Lists and tables','Uses lists or tables, which models extract cleanly.','No lists or tables in the main content. Steps, prices and comparisons are easier to cite in a structured form.');
+  add(6,a.words>=300?true:a.words>=150?'warn':false,'Depth',fmtN(a.words)+' words of main content.','Only '+a.words+' words. Thin pages rarely get cited.',a.words+' words. Aim for 300 or more where the topic deserves it.');
+  add(4,a.h2s.length>=3?true:a.h2s.length?'warn':false,'Section headings',a.h2s.length+' H2 sections.','No H2 headings. Break the page into labelled sections.','Only '+a.h2s.length+' H2 heading'+(a.h2s.length===1?'':'s')+'.');
+  add(5,a.author||a.dated?(a.author&&a.dated?true:'warn'):false,'Author and date','Shows who wrote it and when.','No author or date signal. Models weigh freshness and authorship when choosing sources.','Has '+(a.author?'an author but no date':'a date but no author')+'.',1);
+  add(8,!/noindex/.test(a.robots),'Indexable','No noindex directive.','The page carries a noindex meta tag, which removes it from search and from most AI retrieval.','',1);
+  add(4,a.imgs===0||a.noAlt===0?true:a.noAlt/a.imgs<=0.2?'warn':false,'Image alt text',a.imgs?'All '+a.imgs+' images have alt text.':'No images on the page.',a.noAlt+' of '+a.imgs+' images have no alt text, so their content is invisible to a model.',a.noAlt+' of '+a.imgs+' images are missing alt text.');
+  if(rb.trim()){const p=parseRobots(rb),blocked=AI_BOTS.filter(b=>!robotsAllowed(robotsRules(p,b[0]).rules,'/').ok).map(b=>b[0]),search=blocked.filter(b=>/Search|User|Perplexity/.test(b));
+    add(10,blocked.length===0?true:search.length?false:'warn','AI crawler access','All '+AI_BOTS.length+' AI crawlers checked may read the site.','Blocked: '+blocked.join(', ')+'. Search and user-fetch crawlers are what put you in live AI answers.','Training crawlers blocked ('+blocked.join(', ')+'), search crawlers allowed. That is a valid choice if it is deliberate.')}
+  else c.push({s:'warn',t:'AI crawler access',d:'Not checked. Add your robots.txt on the left to include it in the score.'});
+  add(4,llms,'llms.txt','The site provides an llms.txt content map.','No llms.txt ticked. It is a small file that points models at your best pages.');
+  return c}
+function headChecks(a,kw){const c=[],H=a.heads,h1=a.h1s[0];
+  c.push(a.h1s.length===1?{s:'good',t:'One H1',d:'"'+h1.tx+'"'}:{s:'bad',t:a.h1s.length?'More than one H1':'No H1',d:a.h1s.length?a.h1s.length+' H1 headings. A theme or page builder often adds a second one around the logo. Keep one.':'Every page needs one H1 that says what it is about.'});
+  if(h1){const len=h1.tx.length,w=h1.tx.split(/\s+/).length,L=h1.tx.replace(/[^A-Za-z]/g,'');
+    c.push(len<20||len>70?{s:'warn',t:'H1 length',d:len+' characters. Aim for 20 to 70.'}:{s:'good',t:'H1 length',d:len+' characters and '+w+' words.'});
+    if(L.length>3&&L===L.toUpperCase())c.push({s:'bad',t:'H1 in capitals',d:'Written in all capitals. Set that look with CSS and keep the text in normal case.'});
+    if(kw){const i=h1.tx.toLowerCase().indexOf(kw);c.push(i<0?{s:'bad',t:'Keyword in H1',d:'"'+kw+'" is not in the H1.'}:i<=len/2?{s:'good',t:'Keyword in H1',d:'The keyword appears in the first half of the heading.'}:{s:'warn',t:'Keyword in H1',d:'The keyword appears, but late. Move it toward the front.'})}}
+  let skip=0,prev=0;H.forEach(h=>{h.skip=prev&&h.lv>prev+1;if(h.skip)skip++;prev=h.lv});
+  c.push(skip?{s:'warn',t:'Skipped levels',d:skip+' heading'+(skip===1?' jumps':'s jump')+' more than one level down, such as H2 straight to H4.'}:{s:'good',t:'Levels in order',d:'No heading skips a level.'});
+  const empty=H.filter(h=>!h.tx).length,seen=new Set(),dup=new Set();H.forEach(h=>{const k=h.tx.toLowerCase();if(k){seen.has(k)?dup.add(h.tx):seen.add(k)}});
+  if(empty)c.push({s:'bad',t:'Empty headings',d:empty+' heading tag'+(empty===1?' has':'s have')+' no text.'});
+  if(dup.size)c.push({s:'warn',t:'Repeated headings',d:[...dup].slice(0,3).map(x=>'"'+x+'"').join(', ')+' appear'+(dup.size===1?'s':'')+' more than once.'});
+  c.push(a.qHeads.length?{s:'good',t:'Question headings',d:a.qHeads.length+' heading'+(a.qHeads.length===1?' is':'s are')+' phrased as a question, which helps with AI answers.'}:{s:'warn',t:'Question headings',d:'None. Phrase a few H2s the way a customer would ask them.'});
+  return c}
+function draw(){
+  $('#tabs').innerHTML=TABS.map(t=>'<button class="ghost" type="button" data-t="'+t[0]+'" aria-pressed="'+(t[0]===tab)+'">'+t[1]+'</button>').join('');
+  TABS.forEach(t=>$('#v-'+t[0]).hidden=t[0]!==tab);
+  const g=PG.get(),r=RB.get(),kw=$('#kw').value.trim().toLowerCase(),src=g.src,full=g.mode==='source',text=g.mode==='text';
+  const la=$('#llmsa');if(g.url){la.href=g.url.origin+'/llms.txt';la.hidden=false}else la.hidden=true;
+  save('siteaudit',{kw:$('#kw').value,llms:$('#llms').checked});
+  const none=[{s:'warn',t:'Nothing to check yet',d:'Add a page on the left: type the address, open it, copy, paste.'}];
+  $('#o-how').hidden=!!src;$('#o-h').hidden=!src;
+  if(!src.trim()){
+    tiles('#o-t',[['SEO score','--'],['AI answer score','--'],['Words','--']]);
+    $('#o-how').innerHTML='<div><b>On-page SEO</b><span>Title and description in pixels, headings, links, images, schema and keyword placement.</span></div><div><b>Headings</b><span>The full outline in page order, with the second H1 a theme can add without telling you.</span></div><div><b>Keywords</b><span>Which phrases repeat, how dense they are, and whether it reads as stuffing.</span></div><div><b>AI answers</b><span>Whether an answer engine can read the page, tell who it is about and lift a clean answer.</span></div>';
+    $('#o-c').innerHTML='';['#s-t','#h-t','#k-t','#a-t','#s-p','#h-o','#k-r'].forEach(s=>$(s).innerHTML='');$('#s-m1').innerHTML=$('#s-m2').innerHTML='';$('#s-m1').className=$('#s-m2').className='meter';
+    ['#s-c','#h-c','#a-c'].forEach(s=>$(s).innerHTML=checksHTML(none));return}
+  const a=text?Object.assign(analyzeHTML('<p>'+esc(src).replace(/\n\s*\n/g,'</p><p>')+'</p>'),{}):analyzeHTML(src,g.url?g.url.host:'');
+  const S=seoChecks(a,kw,full),A=aiChecks(a,full,r.src,$('#llms').checked),Hc=headChecks(a,kw);
+  const ss=scoreInto('#s-t','#s-c',S,'SEO score'),as=scoreInto('#a-t','#a-c',A,'AI answer score');
+  tiles('#o-t',[['SEO score',ss+' / 100',gcls(ss),'Grade '+grade(ss)],['AI answer score',as+' / 100',gcls(as),'Grade '+grade(as)],['Words',fmtN(a.words),'','of main content'],['Checked from',full?'Page source':text?'Pasted text':'Visible page',full?'good':'warn',full?'every check ran':'paste the source for the rest']]);
+  const top=[...S.map(c=>Object.assign({g:'SEO'},c)),...A.map(c=>Object.assign({g:'AI answers'},c))].filter(c=>c.s==='bad'&&c.w).sort((x,y)=>y.w-x.w),seenT=new Set(),pick=top.filter(c=>!seenT.has(c.t)&&seenT.add(c.t)).slice(0,6);
+  $('#o-c').innerHTML=pick.length?checksHTML(pick.map(c=>({s:'bad',t:c.t+' · '+c.g,d:c.d}))):checksHTML([{s:'good',t:'Nothing failing',d:'No check failed outright. Open each tab for the smaller items marked Check.'}]);
+  // snippet
+  if(full){const u=g.url?bareHost(g.url.hostname)+(g.url.pathname.length>1?' › '+g.url.pathname.split('/').filter(Boolean).join(' › '):''):'your page address';
+    $('#s-p').innerHTML='<span class="src">How Google is likely to show it</span><div class="serp"><div class="site"><div class="fav">'+esc((bareHost(g.url?g.url.hostname:'')||'S').charAt(0).toUpperCase())+'</div><div style="min-width:0"><div class="bc">'+esc(u)+'</div></div></div><p class="ti">'+esc(cut(a.title,TITLE_FONT,LIMITS.title.desktop).text||'No title tag')+'</p><p class="de">'+(a.desc?bold(cut(a.desc,DESC_FONT,LIMITS.desc.desktop).text,kw):'No meta description, so Google picks its own text.')+'</p></div>';
+    setMeter($('#s-m1'),'Title, desktop',px(a.title,TITLE_FONT),LIMITS.title.desktop,200);setMeter($('#s-m2'),'Description, desktop',px(a.desc,DESC_FONT),LIMITS.desc.desktop,400);$('#s-p').hidden=false}
+  else{$('#s-p').hidden=true;$('#s-m1').innerHTML=$('#s-m2').innerHTML='';$('#s-m1').className=$('#s-m2').className='meter'}
+  // headings
+  tiles('#h-t',[['Headings',String(a.heads.length)],['H1',String(a.h1s.length),a.h1s.length===1?'good':'bad'],['H2',String(a.h2s.length)],['As questions',String(a.qHeads.length)]]);
+  $('#h-c').innerHTML=checksHTML(a.heads.length?Hc:[{s:'warn',t:'No headings found',d:text?'Plain text carries no heading tags. Paste the page itself or its source to see the outline.':'This page has no heading tags.'}]);
+  $('#h-o').innerHTML=a.heads.map(h=>'<li class="'+(h.skip||(h.lv===1&&a.h1s.length>1)||!h.tx?'bad':'')+'" style="padding-left:'+(h.lv-1)*16+'px"><span class="hx">H'+h.lv+'</span><span>'+(h.tx?esc(h.tx):'<em>empty</em>')+'</span></li>').join('');
+  // keywords
+  const tk=toks(a.text),rows=[...ngrams(tk,N)].filter(e=>e[1]>=2).map(e=>({p:e[0],c:e[1],d:e[1]*N/Math.max(1,tk.length)*100})).sort((x,y)=>y.c-x.c||x.p.localeCompare(y.p)),band=d=>d>5?['bad','Likely stuffing']:d>=3?['warn','Worth a look']:['good','Comfortable'];
+  let kc=0;if(kw){const k=toks(kw);for(let i=0;i+k.length<=tk.length;i++){if(k.every((w,j)=>tk[i+j]===w))kc++}}
+  const kd=kw?kc*toks(kw).length/Math.max(1,tk.length)*100:0,flag=[1,2,3].reduce((n,m)=>n+[...ngrams(tk,m)].filter(e=>e[1]>=2&&e[1]*m/Math.max(1,tk.length)*100>=3).length,0);
+  tiles('#k-t',[['Words',fmtN(tk.length)],['Unique words',fmtN(new Set(tk).size)],['Phrases flagged',String(flag),flag?'warn':'good','at 3% or more'],kw?['Your keyword',kc+' use'+(kc===1?'':'s'),kc?band(kd)[0]:'bad',kc?fmtP(kd)+' density':'not on the page']:['Your keyword','--','','add one on the left']]);
+  document.querySelectorAll('#k-n button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===N)));
+  $('#k-r').innerHTML=rows.length?rows.slice(0,25).map(x=>'<tr><td>'+esc(x.p)+'</td><td class="n">'+x.c+'</td><td class="n">'+fmtP(x.d)+'</td><td><span class="pill '+band(x.d)[0]+'">'+band(x.d)[1]+'</span></td></tr>').join(''):'<tr><td colspan="4" class="note">No '+N+'-word phrase appears twice.</td></tr>';
 }
-const EXK='emergency plumber';
-const s=load('seoaudit');if(s){$('#html').value=s.html;$('#kw').value=s.kw}$('#exTag').hidden=true;$('#html').placeholder='Paste the page\'s HTML source here';$('#kw').placeholder='e.g. '+EXK;clearBtn(['#html','#kw'],render);
-['#html','#kw'].forEach(i=>$(i).addEventListener('input',()=>{$('#exTag').hidden=true;render()}));
-$('#reset').addEventListener('click',()=>{$('#html').value=EX_PAGE;$('#kw').value=EXK;$('#exTag').hidden=false;render()});render();
+const PG=intake('#pg',{key:'audit-page',kind:'page',onChange:()=>{$('#exTag').hidden=true;RB.repaint();draw()}});
+const RB=intake('#rb',{key:'audit-robots',kind:'robots',base:()=>PG.get().url,onChange:()=>{$('#exTag').hidden=true;draw()}});
+if(old&&old.html&&!PG.get().src)PG.set('',old.html);
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;draw()}});
+$('#k-n').addEventListener('click',e=>{const b=e.target.closest('button');if(b){N=+b.dataset.n;draw()}});
+['#kw','#llms'].forEach(i=>$(i).addEventListener('input',()=>{$('#exTag').hidden=true;draw()}));
+$('#sample').addEventListener('click',()=>{$('#kw').value='emergency plumber';PG.set('https://www.example.com/emergency-plumber/',EX_PAGE,'source');RB.set('','User-agent: *\nDisallow: /cart/\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://www.example.com/sitemap.xml');$('#exTag').hidden=false;draw()});
+$('#clear').addEventListener('click',()=>{$('#kw').value='';$('#llms').checked=false;PG.set('','');RB.set('','');$('#exTag').hidden=true;draw()});
+draw();
 </script></body></html>

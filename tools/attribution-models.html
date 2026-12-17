@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Attribution Models</title>
-<link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:search" content="A marketing attribution model comparison tool. Enter customer journeys as ordered lists of channels with a conversion value, and see how first touch, last touch, linear, time decay and position based models each split the credit between channels, side by side in a table and bar chart. Shows which channels a last-click view undervalues.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>:root{
@@ -101,6 +100,14 @@ pre.out.tall{max-height:640px}
 .doc{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px;font-size:15px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
 .doc h3{margin:8px 0 0;font:700 19px/1.2 var(--display)}.doc h4{margin:8px 0 0;font:600 12.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.doc p{margin:0}.doc ul{margin:0;padding-left:20px}
 td.win{color:var(--good);font-weight:600}td.lose{color:var(--bad)}
+
+.rws{display:flex;flex-direction:column;gap:6px;overflow-x:auto;padding:2px 2px 4px;margin:0 -2px}
+.rhead,.rrow{display:grid;grid-template-columns:var(--cols) 30px;gap:6px}
+.rbody{display:flex;flex-direction:column;gap:6px}
+.rhead span{font:700 10.5px/1.25 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);align-self:end;overflow-wrap:anywhere}
+.rrow input{min-width:0;width:100%;padding:9px 10px}.rrow input.num{font-variant-numeric:tabular-nums}
+.rx{padding:0;width:30px;height:auto;min-height:36px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:9px;font-size:17px;line-height:1}.rx:hover{color:var(--bad);border-color:var(--bad)}
+.radd{padding:7px 12px}
 :root{--accent:#6a3fd1;--soft:#ece6fb}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#b79bff;--soft:#251a45}}:root[data-theme="dark"]{--accent:#b79bff;--soft:#251a45}:root{--display:"Manrope",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif}
 body{font-family:"Manrope",system-ui,sans-serif;padding:0;border-top:0}
 h1{font:500 clamp(34px,4.6vw,52px)/1.04 "Manrope",sans-serif;letter-spacing:-.04em;word-spacing:.1em}
@@ -138,7 +145,7 @@ footer{flex-direction:column;gap:14px;padding-top:22px}
 </style></head><body><div class="wrap">
 <header class="top"><p class="kicker">Marketing Analytics · runs in your browser</p><h1>Attribution Models</h1><p class="lede">The same sales look very different depending on which touch gets the credit. Enter a few customer journeys and compare five attribution models side by side.</p></header>
 <main class="grid"><section class="panel" aria-label="Journeys"><div class="row sb"><h2>Customer journeys</h2><span class="tag" id="exTag">Sample data</span></div><div id="in"></div>
-<p class="note">One converting journey per line: channels in order, separated by &gt;, then | and the sale value.</p>
+<p class="note">One row per customer who bought. List the channels they touched in order, with &gt; between them.</p>
 <div class="row"><button class="ghost" id="sample" type="button">Load sample data</button><button class="ghost" id="reset" type="button">Clear</button></div></section>
 <div class="col">
 <section class="panel" aria-label="Summary"><h2>Summary</h2><div class="tiles" id="t"></div></section>
@@ -189,23 +196,46 @@ const fmt$=(n,d=0)=>isFinite(n)?(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-
 const fmtN=(n,d=0)=>isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'n/a';
 const fmtP=(n,d=1)=>isFinite(n)?n.toFixed(d)+'%':'n/a';
 const fmtX=n=>isFinite(n)?n.toFixed(2)+'x':'n/a';
-const isText=k=>k==='t'||k==='ta'||(k||'').startsWith('sel:');
-// defs: [id,label,sample,kind,hint]  kind: '$' '%' 'n' 't' 'ta' 'sel:a|b'. Fields start empty; the sample shows as a placeholder.
+const isRows=k=>(k||'').startsWith('rows:');
+const isText=k=>k==='t'||k==='ta'||(k||'').startsWith('sel:')||isRows(k);
+// defs: [id,label,sample,kind,hint]  kind: '$' '%' 'n' 't' 'ta' 'sel:a|b' 'rows:<sep>:Col;Col$;Col#'. Fields start empty; the sample shows as a placeholder.
+// A rows field is a small table with one input per column. Its value is still one line per row, cells joined by the separator, so each tool reads it as before.
+function rowSpec(kind){const sep=kind[5],cols=kind.slice(7).split(';').map(c=>{const m=c.match(/^(.*?)([$%#])?$/);return{name:m[1],num:!!m[2],unit:m[2]==='$'?' ($)':m[2]==='%'?' (%)':''}});return{sep,cols,join:sep===','?', ':' | '}}
+function rowParse(str,sp){return String(str||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const c=l.split(sp.sep).map(x=>x.trim());return sp.cols.map((_,i)=>i===sp.cols.length-1?c.slice(i).join(sp.join).trim():(c[i]||''))})}
+function rowGrid(id,sp,sample){
+  const box=$('#g-'+id),hid=$('#i-'+id),ex=rowParse(sample,sp),clean=(v,c)=>c.num?v.replace(/[$,%\s]/g,''):v.split(sp.sep).join(' ').trim();
+  const rowHTML=(cells,n)=>'<div class="rrow">'+sp.cols.map((c,i)=>'<input type="text" value="'+esc(cells[i]||'')+'" placeholder="'+esc(ex.length?(ex[n%ex.length][i]||''):'')+'" aria-label="'+esc(c.name)+', row '+(n+1)+'"'+(c.num?' inputmode="decimal" class="num"':'')+'>').join('')+'<button type="button" class="rx" aria-label="Remove row '+(n+1)+'">&times;</button></div>';
+  const read=()=>[...box.querySelectorAll('.rrow')].map(r=>[...r.querySelectorAll('input')].map((e,i)=>clean(e.value,sp.cols[i])));
+  const write=()=>{hid.value=read().filter(r=>r.some(Boolean)).map(r=>r.join(sp.join).replace(/[\s|,]+$/,'')).join('\n')};
+  const draw=rows=>{while(rows.length<3)rows.push([]);box.querySelector('.rbody').innerHTML=rows.map(rowHTML).join('')};
+  box.style.setProperty('--cols',sp.cols.map(c=>c.num?'minmax(78px,1fr)':'minmax(120px,1.7fr)').join(' '));
+  box.addEventListener('input',write);
+  box.addEventListener('click',e=>{const x=e.target.closest('.rx');if(!x)return;const rows=read();rows.splice([...box.querySelectorAll('.rrow')].indexOf(x.closest('.rrow')),1);draw(rows);write();hid.dispatchEvent(new Event('input',{bubbles:true}))});
+  box.addEventListener('paste',e=>{const t=(e.clipboardData||{getData:()=>''}).getData('text');if(!/[\n\t]/.test(t.trim()))return;e.preventDefault();
+    const inp=e.target.closest('input'),rows=read(),r0=inp?[...box.querySelectorAll('.rrow')].indexOf(inp.closest('.rrow')):0,c0=inp?[...inp.parentNode.querySelectorAll('input')].indexOf(inp):0;
+    t.trim().split(/\r?\n/).forEach((line,k)=>{const cells=line.includes('\t')?line.split('\t'):line.split(sp.sep);if(!rows[r0+k])rows[r0+k]=[];cells.forEach((v,j)=>{if(c0+j<sp.cols.length)rows[r0+k][c0+j]=clean(v.trim(),sp.cols[c0+j])})});
+    draw(rows);write();hid.dispatchEvent(new Event('input',{bubbles:true}))});
+  $('#a-'+id).addEventListener('click',()=>{const rows=read();rows.push([]);draw(rows);const ins=box.querySelectorAll('.rrow:last-child input');if(ins[0])ins[0].focus()});
+  const sync=()=>draw(rowParse(hid.value,sp));sync();return sync;
+}
 function mkInputs(sel,defs,key,render){
-  const el=$(sel),saved=load(key)||{},isSel=d=>(d[3]||'').startsWith('sel:');
+  const el=$(sel),saved=load(key)||{},isSel=d=>(d[3]||'').startsWith('sel:'),syncs=[];
   el.innerHTML=defs.map(d=>{const id=d[0],kind=d[3]||'n',v=saved[id]!==undefined?saved[id]:(isSel(d)?d[2]:''),p=esc(String(d[2]));
+    if(isRows(kind)){const sp=rowSpec(kind);return '<div class="field wide"><span class="lab" id="l-'+id+'">'+esc(d[1])+'</span><textarea id="i-'+id+'" hidden>'+esc(v)+'</textarea><div class="rws" id="g-'+id+'" role="group" aria-labelledby="l-'+id+'"><div class="rhead">'+sp.cols.map(c=>'<span>'+esc(c.name+c.unit)+'</span>').join('')+'<span></span></div><div class="rbody"></div></div><div class="row"><button class="ghost radd" id="a-'+id+'" type="button">+ Add a row</button>'+(d[4]?'<span class="hint">'+esc(d[4])+'</span>':'')+'</div></div>'}
     const lab='<label for="i-'+id+'">'+esc(d[1])+(kind==='$'?' ($)':kind==='%'?' (%)':'')+'</label>';
     const inp=kind==='ta'?'<textarea id="i-'+id+'" rows="'+(d[4]||5)+'" placeholder="'+p+'">'+esc(v)+'</textarea>':isSel(d)?'<select id="i-'+id+'">'+kind.slice(4).split('|').map(o=>'<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>':'<input type="text" id="i-'+id+'" value="'+esc(v)+'" placeholder="e.g. '+p+'"'+(kind==='t'?'':' inputmode="decimal"')+'>';
     return '<div class="field'+(kind==='ta'?' wide':'')+'">'+lab+inp+(d[4]&&kind!=='ta'?'<span class="hint">'+esc(d[4])+'</span>':'')+'</div>'}).join('');
+  defs.forEach(d=>{if(isRows(d[3]))syncs.push(rowGrid(d[0],rowSpec(d[3]),d[2]))});
   const raw=()=>{const o={};defs.forEach(d=>o[d[0]]=$('#i-'+d[0]).value);return o};
   const get=()=>{const o=raw();defs.forEach(d=>{if(!isText(d[3]||'n'))o[d[0]]=parseFloat(String(o[d[0]]).replace(/[$,%\s]/g,''))||0});return o};
   const tag=$('#exTag');if(tag)tag.hidden=true;
   const go=()=>{try{render(get())}catch(e){console.error(e)}};
   el.addEventListener('input',()=>{save(key,raw());if(tag)tag.hidden=true;go()});
   el.addEventListener('change',()=>{save(key,raw());go()});
-  const setAll=(fn,show)=>{defs.forEach(d=>{$('#i-'+d[0]).value=fn(d)});save(key,raw());if(tag)tag.hidden=!show;go()};
+  const setAll=(fn,show)=>{defs.forEach(d=>{$('#i-'+d[0]).value=fn(d)});syncs.forEach(f=>f());save(key,raw());if(tag)tag.hidden=!show;go()};
   const rb=$('#reset');if(rb)rb.addEventListener('click',()=>setAll(d=>isSel(d)?d[2]:'',false));
   const sb=$('#sample');if(sb)sb.addEventListener('click',()=>setAll(d=>d[2],true));
+  get.set=(id,v)=>{$('#i-'+id).value=v;syncs.forEach(f=>f());save(key,raw());if(tag)tag.hidden=true;go()};
   go();return get;
 }
 function tiles(sel,list){$(sel).innerHTML=list.map(t=>'<div class="tile '+(t[2]||'')+'"><span>'+esc(t[0])+'</span><b>'+esc(t[1])+'</b>'+(t[3]?'<em>'+esc(t[3])+'</em>':'')+'</div>').join('')}
@@ -226,7 +256,7 @@ function showScore(list){const s=scoreOf(list);tiles('#score',[['Score',s+' / 10
 const STOPW=new Set("a an and are as at be been but by can do for from had has have he her his how i if in into is it its just me my no not of on or our out she so than that the their them then there these they this to up us was we were what when which who will with would you your about after all also any because could did each few more most other over some such only own same too very s t don now am being both during further here itself once under until while again against between does doing down having off above below through where why nor should".split(' '));
 const toks=t=>(t.toLowerCase().match(/[a-z0-9]+(?:['’][a-z]+)?/g)||[]);
 function ngrams(tok,n){const m=new Map();for(let i=0;i+n<=tok.length;i++){const g=tok.slice(i,i+n);if(n===1){if(STOPW.has(g[0])||g[0].length<3)continue}else if(STOPW.has(g[0])||STOPW.has(g[n-1]))continue;const k=g.join(' ');m.set(k,(m.get(k)||0)+1)}return m}
-function analyzeHTML(html){
+function analyzeHTML(html,base){
   const doc=new DOMParser().parseFromString(html,'text/html'),q=s=>[...doc.querySelectorAll(s)];
   const meta=n=>{const m=q('meta').find(e=>(e.getAttribute('name')||e.getAttribute('property')||'').toLowerCase()===n);return m?(m.getAttribute('content')||'').trim():''};
   const tEl=doc.querySelector('title'),title=tEl?tEl.textContent.trim():'';
@@ -234,9 +264,9 @@ function analyzeHTML(html){
   const types=[];let ldErr=0,ld=q('script[type="application/ld+json"]');
   ld.forEach(s=>{try{const walk=o=>{if(Array.isArray(o))o.forEach(walk);else if(o&&typeof o==='object'){if(o['@type'])[].concat(o['@type']).forEach(t=>types.push(String(t)));Object.values(o).forEach(walk)}};walk(JSON.parse(s.textContent))}catch(e){ldErr++}});
   const can=doc.querySelector('link[rel="canonical"]'),canonical=can?(can.getAttribute('href')||''):'';
-  let host='';try{host=new URL(canonical).host}catch(e){}
+  let host='';try{host=new URL(canonical).host}catch(e){}if(!host&&base)host=base;const bh=h=>h.replace(/^www\./,'');
   const links=q('a[href]').map(a=>a.getAttribute('href')||'').filter(h=>h&&!/^(#|mailto:|tel:|javascript:)/i.test(h));
-  const external=links.filter(h=>{if(!/^https?:\/\//i.test(h))return false;try{return !host||new URL(h).host!==host}catch(e){return true}}).length;
+  const external=links.filter(h=>{if(!/^https?:\/\//i.test(h))return false;try{return !host||bh(new URL(h).host)!==bh(host)}catch(e){return true}}).length;
   const imgs=q('img'),noAlt=imgs.filter(i=>!(i.getAttribute('alt')||'').trim()).length;
   const paras=q('p').map(p=>p.textContent.trim().split(/\s+/).filter(Boolean).length).filter(n=>n>0);
   const lists=q('main ul,main ol,article ul,article ol,table').length||q('ul,ol,table').filter(e=>!e.closest('nav,header,footer')).length;
@@ -276,7 +306,7 @@ function draw(){
   $('#tabs').innerHTML=MODELS.map((m,i)=>'<button type="button" class="ghost" data-i="'+i+'" aria-pressed="'+(i===mi)+'">'+m+'</button>').join('');
   barRows('#bars',Object.entries(credit).sort((a,b)=>b[1][mi]-a[1][mi]).map(e=>[e[0],e[1][mi],fmt$(e[1][mi])]));
 }
-mkInputs('#in',[['j','Journeys','Paid Search > Email > Organic Search | 1200\nPaid Social > Organic Search > Direct | 900\nOrganic Search | 600\nPaid Social > Email > Paid Search | 1500\nReferral > Paid Search > Email > Direct | 2000\nPaid Search > Direct | 800','ta',9]],'attrib',v=>{
+mkInputs('#in',[['j','Converting customer journeys','Paid Search > Email > Organic Search | 1200\nPaid Social > Organic Search > Direct | 900\nOrganic Search | 600\nPaid Social > Email > Paid Search | 1500\nReferral > Paid Search > Email > Direct | 2000\nPaid Search > Direct | 800','rows:|:Channels in order, with > between them;Sale value$']],'attrib',v=>{
   credit={};let total=0,n=0,touches=0,badLines=0;
   v.j.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{const p=l.split('|'),val=parseFloat((p[1]||'').replace(/[$,\s]/g,'')),ch=p[0].split('>').map(x=>x.trim()).filter(Boolean);
     if(!ch.length||!(val>0)){badLines++;return}n++;total+=val;touches+=ch.length;const w=weights(ch.length);

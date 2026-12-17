@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SEO Competitor Analysis</title>
-<link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="A side-by-side SEO comparison of two web pages. Paste your page's HTML source and a competitor's to compare them metric by metric: title and description length, headings, word count, question headings, links, image alt text, structured data, social tags and more, with a win or lose mark on each row and a list of gaps to close. Also called a competitor page comparison.">
+<meta name="claude:search" content="A side by side SEO comparison of two web pages. Type your page address and a competitor's, open each from its link and paste it, to see who wins on title, description, headings, word count, links, images, schema and freshness, plus the phrases the competitor repeats that your page never mentions. Light two-column layout with a scorecard tab and a keyword gap tab. Also called a competitor page comparison, content gap or missing keywords tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>:root{
   /* layout: inputs on the left, live result on the right from 880px; one column below */
@@ -101,6 +100,31 @@ pre.out.tall{max-height:640px}
 .doc{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px;font-size:15px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
 .doc h3{margin:8px 0 0;font:700 19px/1.2 var(--display)}.doc h4{margin:8px 0 0;font:600 12.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.doc p{margin:0}.doc ul{margin:0;padding-left:20px}
 td.win{color:var(--good);font-weight:600}td.lose{color:var(--bad)}
+
+.rws{display:flex;flex-direction:column;gap:6px;overflow-x:auto;padding:2px 2px 4px;margin:0 -2px}
+.rhead,.rrow{display:grid;grid-template-columns:var(--cols) 30px;gap:6px}
+.rbody{display:flex;flex-direction:column;gap:6px}
+.rhead span{font:700 10.5px/1.25 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);align-self:end;overflow-wrap:anywhere}
+.rrow input{min-width:0;width:100%;padding:9px 10px}.rrow input.num{font-variant-numeric:tabular-nums}
+.rx{padding:0;width:30px;height:auto;min-height:36px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:9px;font-size:17px;line-height:1}.rx:hover{color:var(--bad);border-color:var(--bad)}
+.radd{padding:7px 12px}
+.intk{display:flex;flex-direction:column;gap:12px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;position:relative;padding-left:34px;font-size:14.5px;line-height:1.75}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--accent);font:700 12.5px/24px var(--body);text-align:center}
+.steps li>b{font-weight:700}
+.steps .hint{display:block;line-height:1.45;margin-top:3px}
+.steps textarea{display:block;width:100%;min-height:74px;margin-top:6px;border-style:dashed;border-width:2px}
+kbd{display:inline-block;font:600 11.5px/1 var(--mono);padding:4px 6px;margin:0 2px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--bg);color:var(--ink);white-space:nowrap}
+a.go{display:inline-flex;margin:2px 0;line-height:1.2;align-items:center;gap:6px;padding:8px 13px;border-radius:11px;background:var(--accent);color:var(--accent-ink);font:600 14px/1.2 var(--body);text-decoration:none;overflow-wrap:anywhere}
+a.go:hover{filter:brightness(1.08)}
+.got{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+.got .gm{font-size:14px;flex:1;min-width:140px;overflow-wrap:anywhere}.got button{padding:7px 12px}
+details.more{border-top:1px solid var(--line);padding-top:12px}details.more>summary{cursor:pointer;font:600 14px/1.3 var(--body);color:var(--accent)}details.more[open]>summary{margin-bottom:12px}
+.otabs{display:flex;gap:6px;flex-wrap:wrap}.otabs button{padding:8px 13px}
+.outline{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.outline li{display:flex;gap:9px;align-items:baseline;overflow-wrap:anywhere}.outline .hx{flex:none;font:700 11px/1 var(--mono);padding:4px 6px;border-radius:6px;background:var(--soft);color:var(--accent)}.outline li.bad .hx{background:var(--badbg);color:var(--bad)}
+.how{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.how div{background:var(--bg);border-radius:10px;padding:13px;font-size:14px;display:flex;flex-direction:column;gap:4px}.how b{font-size:14.5px}
 :root{--accent:#0c7347;--soft:#e1f3ea}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#5fd39b;--soft:#12301f}}:root[data-theme="dark"]{--accent:#5fd39b;--soft:#12301f}:root{--display:"Manrope",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif}
 body{font-family:"Manrope",system-ui,sans-serif;padding:0;border-top:0}
 h1{font:500 clamp(34px,4.6vw,52px)/1.04 "Manrope",sans-serif;letter-spacing:-.04em;word-spacing:.1em}
@@ -136,16 +160,20 @@ footer{flex-direction:column;gap:14px;padding-top:22px}
 
 @media(max-width:880px){body::before,body::after{position:absolute;width:100%;height:300px;bottom:auto}.wrap{display:flex;flex-direction:column}.top{padding:36px 20px 0}.grid{display:flex;flex-direction:column;gap:0}.grid>:first-child{margin:22px 20px}.grid>.col{padding:8px 20px 24px}footer{margin:0 20px 28px;color:var(--muted);border-top-color:var(--line)}footer a{color:var(--accent)}}
 </style></head><body><div class="wrap">
-<header class="top"><p class="kicker">SEO & AEO · runs in your browser</p><h1>SEO Competitor Analysis</h1><p class="lede">Paste your page and a competitor's page to see, metric by metric, where you win and where they do.</p></header>
-<main class="grid"><section class="panel" aria-label="Pages"><div class="row sb"><h2>Two pages</h2><span class="tag" id="exTag">Sample data</span></div>
-<div class="field"><label for="a">Your page HTML source</label><textarea id="a" rows="9" style="font-family:var(--mono);font-size:12.5px"></textarea></div>
-<div class="field"><label for="b">Competitor page HTML source</label><textarea id="b" rows="9" style="font-family:var(--mono);font-size:12.5px"></textarea></div>
-<p class="note">Compare pages that target the same search, such as your service page against theirs. To get a page's source, open it, choose View Page Source, select all and copy.</p>
-<div class="row"><button class="ghost" id="reset" type="button">Load sample data</button><button class="ghost" id="clear" type="button">Clear</button></div></section>
+<header class="top"><p class="kicker">SEO & AEO · runs in your browser</p><h1>SEO Competitor Analysis</h1><p class="lede">Put your page next to a competitor's. Type both addresses, open each from its link and paste it, to see who wins metric by metric and which phrases they use that you never mention.</p></header>
+<main class="grid"><section class="panel" aria-label="Pages"><div class="row sb"><h2>Your page</h2><span class="tag" id="exTag">Sample data</span></div>
+<div id="pa"></div>
+<h2 style="margin-top:8px">Their page</h2>
+<div id="pb"></div>
+<p class="note">Compare pages that go after the same search, such as your service page against theirs. Not sure who to pick? Search your main keyword and use the page that ranks just above you. Nothing you paste leaves your browser.</p>
+<div class="row"><button class="ghost" id="sample" type="button">Load sample data</button><button class="ghost" id="clear" type="button">Clear</button></div></section>
 <div class="col">
-<section class="panel" aria-label="Scoreboard"><h2>Scoreboard</h2><div class="tiles" id="t"></div></section>
-<section class="panel" aria-label="Metric by metric"><h2>Metric by metric</h2><div class="scroll"><table><thead><tr><th>Metric</th><th class="n">You</th><th class="n">Competitor</th><th>Edge</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<section class="panel" aria-label="Gaps to close"><h2>Gaps to close</h2><ul class="checks" id="checks"></ul></section>
+<section class="panel" aria-label="Result"><div class="otabs" id="tabs" role="group" aria-label="What to compare"></div>
+<div id="v-score"><div class="tiles" id="t"></div><div class="scroll"><table><thead><tr><th>Metric</th><th class="n">You</th><th class="n">Them</th><th>Edge</th></tr></thead><tbody id="rows"></tbody></table></div><h2 style="margin-top:6px">Gaps to close</h2><ul class="checks" id="checks"></ul></div>
+<div id="v-gap" hidden><div class="tiles" id="gt"></div><div class="row sb"><h2>They use it, you don't</h2><div class="tabs" id="gn" role="group" aria-label="Phrase length"><button class="ghost" data-n="1" type="button">1 word</button><button class="ghost" data-n="2" type="button">2 words</button><button class="ghost" data-n="3" type="button">3 words</button></div></div>
+<div class="scroll"><table><thead><tr><th>Phrase</th><th class="n">Their uses</th></tr></thead><tbody id="grows"></tbody></table></div><div class="row"><button id="csv" type="button">Copy all as CSV</button></div>
+<p class="note">Not every gap is worth filling. Add the ones that describe something you really offer, in your own words.</p></div>
+</section>
 </div></main>
 <footer><span class="sig"><b class="mono">EM</b><span>Built by Ed Magda Jr.<small>Growth Marketing Leader Who Builds With Claude</small></span></span><span>More free tools at <a href="https://claude.ai/u/digitalmarketer">claude.ai/u/digitalmarketer</a></span></footer>
 </div>
@@ -191,23 +219,46 @@ const fmt$=(n,d=0)=>isFinite(n)?(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-
 const fmtN=(n,d=0)=>isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'n/a';
 const fmtP=(n,d=1)=>isFinite(n)?n.toFixed(d)+'%':'n/a';
 const fmtX=n=>isFinite(n)?n.toFixed(2)+'x':'n/a';
-const isText=k=>k==='t'||k==='ta'||(k||'').startsWith('sel:');
-// defs: [id,label,sample,kind,hint]  kind: '$' '%' 'n' 't' 'ta' 'sel:a|b'. Fields start empty; the sample shows as a placeholder.
+const isRows=k=>(k||'').startsWith('rows:');
+const isText=k=>k==='t'||k==='ta'||(k||'').startsWith('sel:')||isRows(k);
+// defs: [id,label,sample,kind,hint]  kind: '$' '%' 'n' 't' 'ta' 'sel:a|b' 'rows:<sep>:Col;Col$;Col#'. Fields start empty; the sample shows as a placeholder.
+// A rows field is a small table with one input per column. Its value is still one line per row, cells joined by the separator, so each tool reads it as before.
+function rowSpec(kind){const sep=kind[5],cols=kind.slice(7).split(';').map(c=>{const m=c.match(/^(.*?)([$%#])?$/);return{name:m[1],num:!!m[2],unit:m[2]==='$'?' ($)':m[2]==='%'?' (%)':''}});return{sep,cols,join:sep===','?', ':' | '}}
+function rowParse(str,sp){return String(str||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const c=l.split(sp.sep).map(x=>x.trim());return sp.cols.map((_,i)=>i===sp.cols.length-1?c.slice(i).join(sp.join).trim():(c[i]||''))})}
+function rowGrid(id,sp,sample){
+  const box=$('#g-'+id),hid=$('#i-'+id),ex=rowParse(sample,sp),clean=(v,c)=>c.num?v.replace(/[$,%\s]/g,''):v.split(sp.sep).join(' ').trim();
+  const rowHTML=(cells,n)=>'<div class="rrow">'+sp.cols.map((c,i)=>'<input type="text" value="'+esc(cells[i]||'')+'" placeholder="'+esc(ex.length?(ex[n%ex.length][i]||''):'')+'" aria-label="'+esc(c.name)+', row '+(n+1)+'"'+(c.num?' inputmode="decimal" class="num"':'')+'>').join('')+'<button type="button" class="rx" aria-label="Remove row '+(n+1)+'">&times;</button></div>';
+  const read=()=>[...box.querySelectorAll('.rrow')].map(r=>[...r.querySelectorAll('input')].map((e,i)=>clean(e.value,sp.cols[i])));
+  const write=()=>{hid.value=read().filter(r=>r.some(Boolean)).map(r=>r.join(sp.join).replace(/[\s|,]+$/,'')).join('\n')};
+  const draw=rows=>{while(rows.length<3)rows.push([]);box.querySelector('.rbody').innerHTML=rows.map(rowHTML).join('')};
+  box.style.setProperty('--cols',sp.cols.map(c=>c.num?'minmax(78px,1fr)':'minmax(120px,1.7fr)').join(' '));
+  box.addEventListener('input',write);
+  box.addEventListener('click',e=>{const x=e.target.closest('.rx');if(!x)return;const rows=read();rows.splice([...box.querySelectorAll('.rrow')].indexOf(x.closest('.rrow')),1);draw(rows);write();hid.dispatchEvent(new Event('input',{bubbles:true}))});
+  box.addEventListener('paste',e=>{const t=(e.clipboardData||{getData:()=>''}).getData('text');if(!/[\n\t]/.test(t.trim()))return;e.preventDefault();
+    const inp=e.target.closest('input'),rows=read(),r0=inp?[...box.querySelectorAll('.rrow')].indexOf(inp.closest('.rrow')):0,c0=inp?[...inp.parentNode.querySelectorAll('input')].indexOf(inp):0;
+    t.trim().split(/\r?\n/).forEach((line,k)=>{const cells=line.includes('\t')?line.split('\t'):line.split(sp.sep);if(!rows[r0+k])rows[r0+k]=[];cells.forEach((v,j)=>{if(c0+j<sp.cols.length)rows[r0+k][c0+j]=clean(v.trim(),sp.cols[c0+j])})});
+    draw(rows);write();hid.dispatchEvent(new Event('input',{bubbles:true}))});
+  $('#a-'+id).addEventListener('click',()=>{const rows=read();rows.push([]);draw(rows);const ins=box.querySelectorAll('.rrow:last-child input');if(ins[0])ins[0].focus()});
+  const sync=()=>draw(rowParse(hid.value,sp));sync();return sync;
+}
 function mkInputs(sel,defs,key,render){
-  const el=$(sel),saved=load(key)||{},isSel=d=>(d[3]||'').startsWith('sel:');
+  const el=$(sel),saved=load(key)||{},isSel=d=>(d[3]||'').startsWith('sel:'),syncs=[];
   el.innerHTML=defs.map(d=>{const id=d[0],kind=d[3]||'n',v=saved[id]!==undefined?saved[id]:(isSel(d)?d[2]:''),p=esc(String(d[2]));
+    if(isRows(kind)){const sp=rowSpec(kind);return '<div class="field wide"><span class="lab" id="l-'+id+'">'+esc(d[1])+'</span><textarea id="i-'+id+'" hidden>'+esc(v)+'</textarea><div class="rws" id="g-'+id+'" role="group" aria-labelledby="l-'+id+'"><div class="rhead">'+sp.cols.map(c=>'<span>'+esc(c.name+c.unit)+'</span>').join('')+'<span></span></div><div class="rbody"></div></div><div class="row"><button class="ghost radd" id="a-'+id+'" type="button">+ Add a row</button>'+(d[4]?'<span class="hint">'+esc(d[4])+'</span>':'')+'</div></div>'}
     const lab='<label for="i-'+id+'">'+esc(d[1])+(kind==='$'?' ($)':kind==='%'?' (%)':'')+'</label>';
     const inp=kind==='ta'?'<textarea id="i-'+id+'" rows="'+(d[4]||5)+'" placeholder="'+p+'">'+esc(v)+'</textarea>':isSel(d)?'<select id="i-'+id+'">'+kind.slice(4).split('|').map(o=>'<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>':'<input type="text" id="i-'+id+'" value="'+esc(v)+'" placeholder="e.g. '+p+'"'+(kind==='t'?'':' inputmode="decimal"')+'>';
     return '<div class="field'+(kind==='ta'?' wide':'')+'">'+lab+inp+(d[4]&&kind!=='ta'?'<span class="hint">'+esc(d[4])+'</span>':'')+'</div>'}).join('');
+  defs.forEach(d=>{if(isRows(d[3]))syncs.push(rowGrid(d[0],rowSpec(d[3]),d[2]))});
   const raw=()=>{const o={};defs.forEach(d=>o[d[0]]=$('#i-'+d[0]).value);return o};
   const get=()=>{const o=raw();defs.forEach(d=>{if(!isText(d[3]||'n'))o[d[0]]=parseFloat(String(o[d[0]]).replace(/[$,%\s]/g,''))||0});return o};
   const tag=$('#exTag');if(tag)tag.hidden=true;
   const go=()=>{try{render(get())}catch(e){console.error(e)}};
   el.addEventListener('input',()=>{save(key,raw());if(tag)tag.hidden=true;go()});
   el.addEventListener('change',()=>{save(key,raw());go()});
-  const setAll=(fn,show)=>{defs.forEach(d=>{$('#i-'+d[0]).value=fn(d)});save(key,raw());if(tag)tag.hidden=!show;go()};
+  const setAll=(fn,show)=>{defs.forEach(d=>{$('#i-'+d[0]).value=fn(d)});syncs.forEach(f=>f());save(key,raw());if(tag)tag.hidden=!show;go()};
   const rb=$('#reset');if(rb)rb.addEventListener('click',()=>setAll(d=>isSel(d)?d[2]:'',false));
   const sb=$('#sample');if(sb)sb.addEventListener('click',()=>setAll(d=>d[2],true));
+  get.set=(id,v)=>{$('#i-'+id).value=v;syncs.forEach(f=>f());save(key,raw());if(tag)tag.hidden=true;go()};
   go();return get;
 }
 function tiles(sel,list){$(sel).innerHTML=list.map(t=>'<div class="tile '+(t[2]||'')+'"><span>'+esc(t[0])+'</span><b>'+esc(t[1])+'</b>'+(t[3]?'<em>'+esc(t[3])+'</em>':'')+'</div>').join('')}
@@ -228,7 +279,7 @@ function showScore(list){const s=scoreOf(list);tiles('#score',[['Score',s+' / 10
 const STOPW=new Set("a an and are as at be been but by can do for from had has have he her his how i if in into is it its just me my no not of on or our out she so than that the their them then there these they this to up us was we were what when which who will with would you your about after all also any because could did each few more most other over some such only own same too very s t don now am being both during further here itself once under until while again against between does doing down having off above below through where why nor should".split(' '));
 const toks=t=>(t.toLowerCase().match(/[a-z0-9]+(?:['’][a-z]+)?/g)||[]);
 function ngrams(tok,n){const m=new Map();for(let i=0;i+n<=tok.length;i++){const g=tok.slice(i,i+n);if(n===1){if(STOPW.has(g[0])||g[0].length<3)continue}else if(STOPW.has(g[0])||STOPW.has(g[n-1]))continue;const k=g.join(' ');m.set(k,(m.get(k)||0)+1)}return m}
-function analyzeHTML(html){
+function analyzeHTML(html,base){
   const doc=new DOMParser().parseFromString(html,'text/html'),q=s=>[...doc.querySelectorAll(s)];
   const meta=n=>{const m=q('meta').find(e=>(e.getAttribute('name')||e.getAttribute('property')||'').toLowerCase()===n);return m?(m.getAttribute('content')||'').trim():''};
   const tEl=doc.querySelector('title'),title=tEl?tEl.textContent.trim():'';
@@ -236,9 +287,9 @@ function analyzeHTML(html){
   const types=[];let ldErr=0,ld=q('script[type="application/ld+json"]');
   ld.forEach(s=>{try{const walk=o=>{if(Array.isArray(o))o.forEach(walk);else if(o&&typeof o==='object'){if(o['@type'])[].concat(o['@type']).forEach(t=>types.push(String(t)));Object.values(o).forEach(walk)}};walk(JSON.parse(s.textContent))}catch(e){ldErr++}});
   const can=doc.querySelector('link[rel="canonical"]'),canonical=can?(can.getAttribute('href')||''):'';
-  let host='';try{host=new URL(canonical).host}catch(e){}
+  let host='';try{host=new URL(canonical).host}catch(e){}if(!host&&base)host=base;const bh=h=>h.replace(/^www\./,'');
   const links=q('a[href]').map(a=>a.getAttribute('href')||'').filter(h=>h&&!/^(#|mailto:|tel:|javascript:)/i.test(h));
-  const external=links.filter(h=>{if(!/^https?:\/\//i.test(h))return false;try{return !host||new URL(h).host!==host}catch(e){return true}}).length;
+  const external=links.filter(h=>{if(!/^https?:\/\//i.test(h))return false;try{return !host||bh(new URL(h).host)!==bh(host)}catch(e){return true}}).length;
   const imgs=q('img'),noAlt=imgs.filter(i=>!(i.getAttribute('alt')||'').trim()).length;
   const paras=q('p').map(p=>p.textContent.trim().split(/\s+/).filter(Boolean).length).filter(n=>n>0);
   const lists=q('main ul,main ol,article ul,article ol,table').length||q('ul,ol,table').filter(e=>!e.closest('nav,header,footer')).length;
@@ -269,16 +320,60 @@ const AI_BOTS=[['GPTBot','OpenAI','Model training'],['OAI-SearchBot','OpenAI','C
 const SC='<scr'+'ipt type="application/ld+json">',SE='</scr'+'ipt>';
 const EX_PAGE='<!DOCTYPE html>\n<html lang="en">\n<head>\n<title>Emergency Plumber in Anytown | Example Plumbing Co.</title>\n<meta name="description" content="Burst pipe or backed-up drain? Licensed Anytown plumbers at your door in under an hour, day or night. Upfront pricing. Call now for a free quote.">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="canonical" href="https://www.example.com/emergency-plumber/">\n'+SC+'{"@context":"https://schema.org","@type":"LocalBusiness","name":"Example Plumbing Co.","telephone":"+1-555-555-0100","address":{"@type":"PostalAddress","addressLocality":"Anytown","addressRegion":"ST"}}'+SE+'\n</head>\n<body>\n<header><nav><a href="/">Home</a> <a href="/services/">Services</a> <a href="/contact/">Contact</a></nav></header>\n<main>\n<h1>Emergency Plumber in Anytown</h1>\n<p>Example Plumbing Co. sends a licensed plumber to homes across the Anytown area at any hour. Most calls are answered in under sixty minutes, and you get a written price before work starts.</p>\n<img src="/van.jpg" alt="Example Plumbing Co. service van in Anytown">\n<img src="/team.jpg">\n<h2>What counts as a plumbing emergency?</h2>\n<p>A burst pipe, a sewer backup, a failed water heater or any leak you cannot stop by closing a valve. If water is reaching floors, walls or wiring, treat it as urgent.</p>\n<h2>How much does an emergency plumber cost?</h2>\n<p>Most after-hours repairs in Anytown fall between $180 and $450. The price depends on the part that failed and how hard it is to reach.</p>\n<ul><li>Burst pipe repair</li><li>Water heater replacement</li><li>Sewer line clearing</li></ul>\n<h2>Areas we serve</h2>\n<p>Anytown, Nearby Town, Westside and Eastside. See our <a href="/services/">full service list</a> or <a href="/contact/">request a quote</a>.</p>\n</main>\n<footer><p>Example Plumbing Co., 123 Main St, Anytown</p></footer>\n</body>\n</html>';
 const EX_COMP='<!DOCTYPE html>\n<html lang="en">\n<head>\n<title>24 Hour Plumber Anytown | Rival Plumbing Co.</title>\n<meta name="description" content="Rival Plumbing Co. offers 24 hour plumbing repair in Anytown and the surrounding county. Family owned since 1998. Flat-rate pricing, licensed and insured, with a two-year workmanship warranty.">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta property="og:title" content="24 Hour Plumber Anytown">\n<meta property="og:image" content="https://www.example.org/og.jpg">\n<link rel="canonical" href="https://www.example.org/24-hour-plumber/">\n'+SC+'{"@context":"https://schema.org","@graph":[{"@type":"Plumber","name":"Rival Plumbing Co."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you charge extra at night?","acceptedAnswer":{"@type":"Answer","text":"No. Our flat rate is the same at any hour."}}]}]}'+SE+'\n</head>\n<body>\n<main>\n<h1>24 Hour Plumber in Anytown</h1>\n<p>Rival Plumbing Co. has repaired pipes, drains and water heaters in Anytown since 1998. Our flat-rate pricing means the quote you approve is the bill you pay, with a two-year warranty on workmanship.</p>\n<h2>Do you charge extra at night?</h2>\n<p>No. Our flat rate is the same at any hour, including weekends and holidays.</p>\n<h2>How fast can a plumber get here?</h2>\n<p>Average arrival time is 45 minutes inside Anytown city limits.</p>\n<h2>Drain cleaning and sewer repair</h2>\n<p>We clear clogged drains with hydro jetting and inspect sewer lines by camera before recommending a repair. <a href="/drain-cleaning/">Drain cleaning</a> <a href="/sewer-repair/">Sewer repair</a> <a href="/water-heaters/">Water heaters</a> <a href="/reviews/">Reviews</a></p>\n<h3>Tankless water heater installation</h3>\n<p>We install and service tankless water heater systems from every major brand.</p>\n<img src="/crew.jpg" alt="Rival Plumbing Co. crew"><img src="/truck.jpg" alt="Rival Plumbing Co. truck">\n<table><tr><th>Service</th><th>Flat rate</th></tr><tr><td>Drain cleaning</td><td>$149</td></tr></table>\n</main>\n</body>\n</html>';
+// Page intake. A page on claude.ai cannot download another website, so the visitor brings it over:
+// type the address, open it from the link, copy, paste once. The paste is read in the browser and never leaves it.
+const MAC=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||''),TOUCH=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+const KEY=k=>'<kbd>'+(MAC?'⌘':'Ctrl')+'</kbd><kbd>'+k+'</kbd>',SRCKEY=MAC?'<kbd>⌥</kbd><kbd>⌘</kbd><kbd>U</kbd>':'<kbd>Ctrl</kbd><kbd>U</kbd>';
+function normUrl(v){v=(v||'').trim();if(!v)return null;if(!/^https?:\/\//i.test(v))v='https://'+v;try{const u=new URL(v);return /^https?:$/.test(u.protocol)&&u.hostname.includes('.')?u:null}catch(e){return null}}
+const bareHost=h=>(h||'').replace(/^www\./,'');
+const looksSource=t=>/<!doctype|<html[\s>]|<head[\s>]|<title[\s>]|<meta\s/i.test(t);
+// o: {key, kind:'page'|'robots'|'sitemap'|'text', label, base:()=>URL|null (hides the address field), onChange}
+function intake(sel,o){
+  const el=$(sel),id=o.key,st=Object.assign({url:'',src:'',mode:''},load('in-'+o.key)||{}),kind=o.kind||'page';
+  const what={page:'page',robots:'robots.txt file',sitemap:'sitemap'}[kind],file={robots:'/robots.txt',sitemap:'/sitemap.xml'}[kind];
+  const how=kind==='page'?(TOUCH?'Press and hold on the page, choose <b>Select all</b>, then <b>Copy</b>. That covers the content checks. Title, description and schema checks need the page source, which is easier from a computer.'
+      :'Press '+SRCKEY+' on the page to see its source, then '+KEY('A')+' and '+KEY('C')+'. <span class="hint">In a hurry? Skip the first shortcut and copy the page itself. You get the content checks, without the title, description and schema checks.</span>')
+    :kind==='sitemap'?(TOUCH?'Press and hold, choose <b>Select all</b>, then <b>Copy</b>.':'Press '+SRCKEY+' to see the raw file, then '+KEY('A')+' and '+KEY('C')+'.')
+    :(TOUCH?'Press and hold, choose <b>Select all</b>, then <b>Copy</b>.':'Press '+KEY('A')+' then '+KEY('C')+'.');
+  el.classList.add('intk');
+  el.innerHTML=(o.base?'':'<div class="field"><label for="u-'+id+'">'+esc(o.label||'Page address')+'</label><input type="url" id="u-'+id+'" inputmode="url" autocomplete="off" spellcheck="false" placeholder="e.g. '+(kind==='page'?'https://www.example.com/services/':'www.example.com')+'"></div>')+
+   '<ol class="steps" id="st-'+id+'"><li><b>Open it.</b> <a class="go" id="o-'+id+'" target="_blank" rel="noopener"></a><span class="hint" id="oh-'+id+'"></span></li><li><b>Copy it.</b> '+how+'</li><li><b>Paste it here.</b><textarea id="s-'+id+'" rows="3" spellcheck="false" aria-label="Paste the '+what+' here" placeholder="Click here, then paste ('+(TOUCH?'press and hold, Paste':(MAC?'⌘':'Ctrl')+' V')+')"></textarea></li></ol>'+
+   '<div class="got" id="k-'+id+'" hidden><span class="pill good">Loaded</span><span class="gm" id="m-'+id+'"></span><button class="ghost" type="button" id="r-'+id+'">Replace</button></div>';
+  const U=o.base?null:$('#u-'+id),T=$('#s-'+id);
+  const url=()=>o.base?o.base():normUrl(st.url);
+  const target=()=>{const u=url();return u?(file?u.origin+file:u.href):''};
+  function paint(){
+    const t=target(),a=$('#o-'+id),u=url();
+    if(t){a.href=t;a.textContent='Open '+(file?bareHost(u.hostname)+file:bareHost(u.hostname)+(u.pathname.length>1?u.pathname:''))+' ↗';a.hidden=false;$('#oh-'+id).textContent=''}
+    else{a.hidden=true;a.removeAttribute('href');$('#oh-'+id).textContent=o.base?'Add the page address above first.':(st.url.trim()?'That does not look like a web address yet.':'Type the address above and the link appears here.')}
+    const has=!!st.src.trim();$('#st-'+id).hidden=has;$('#k-'+id).hidden=!has;
+    if(has){const kb=Math.max(1,Math.round(st.src.length/1024));$('#m-'+id).textContent=(o.describe?o.describe(st):({source:'Page source',visible:'Visible page',text:'Text'}[st.mode]||'File'))+' · '+kb.toLocaleString('en-US')+' KB'+(u?' · '+bareHost(u.hostname):'')}
+  }
+  const keep=()=>{save('in-'+o.key,{url:st.url,src:st.src.length<1200000?st.src:'',mode:st.mode})};
+  const changed=()=>{keep();paint();if(o.onChange)o.onChange()};
+  const take=(txt,html)=>{if(kind!=='page'){st.src=txt;st.mode='file'}else if(looksSource(txt)){st.src=txt;st.mode='source'}else if(html&&/<(h[1-6]|p|a|li|img|div)\b/i.test(html)){st.src=html;st.mode='visible'}else{st.src=txt;st.mode=/<\s*(h[1-6]|p|div|body|main)\b/i.test(txt)?'visible':'text'}T.value='';changed()};
+  if(U){U.value=st.url;U.addEventListener('input',()=>{st.url=U.value;changed()})}
+  T.addEventListener('paste',e=>{const cd=e.clipboardData;if(!cd)return;e.preventDefault();take(cd.getData('text/plain')||'',cd.getData('text/html')||'')});
+  T.addEventListener('input',()=>{if(T.value.trim().length>20)take(T.value,'')});
+  $('#r-'+id).addEventListener('click',()=>{st.src='';st.mode='';changed();T.focus()});
+  paint();
+  return{get:()=>({url:url(),raw:st.url,src:st.src,mode:st.mode}),set:(u,s,m)=>{st.url=u||'';st.src=s||'';st.mode=s?(m||(kind==='page'?(looksSource(s)?'source':/<\s*(h[1-6]|p|div|body|main)\b/i.test(s)?'visible':'text'):'file')):'';if(U)U.value=st.url;changed()},repaint:paint};
+}
 
-function render(){
-  const A=$('#a').value,B=$('#b').value;save('compete',{A,B});
-  if(!A.trim()||!B.trim()){$('#t').innerHTML='';$('#rows').innerHTML='';$('#checks').innerHTML=checksHTML([{s:'warn',t:'Two pages needed',d:'Paste both your page and the competitor\'s page.'}]);return}
-  const a=analyzeHTML(A),b=analyzeHTML(B),inR=(v,lo,hi)=>v>=lo&&v<=hi?1:0,alt=x=>x.imgs?Math.round((1-x.noAlt/x.imgs)*100):100;
-  // [label, yours, theirs, score fn (higher better), display fn, advice when losing]
+let tab='score',N=2,gaps=[[],[],[]];const TABS=[['score','Scorecard'],['gap','Keyword gaps']];
+$('#exTag').hidden=true;
+const parse=g=>g.mode==='text'?analyzeHTML('<p>'+esc(g.src).replace(/\n\s*\n/g,'</p><p>')+'</p>'):analyzeHTML(g.src,g.url?g.url.host:'');
+function draw(){
+  $('#tabs').innerHTML=TABS.map(t=>'<button class="ghost" type="button" data-t="'+t[0]+'" aria-pressed="'+(t[0]===tab)+'">'+t[1]+'</button>').join('');
+  TABS.forEach(t=>$('#v-'+t[0]).hidden=t[0]!==tab);
+  const ga=PA.get(),gb=PB.get();
+  if(!ga.src.trim()||!gb.src.trim()){$('#t').innerHTML=$('#gt').innerHTML='';$('#rows').innerHTML=$('#grows').innerHTML='';gaps=[[],[],[]];$('#checks').innerHTML=checksHTML([{s:'warn',t:'Two pages needed',d:(ga.src.trim()?'Your page is in. Now add':gb.src.trim()?'Their page is in. Now add yours:':'Add both pages on the left:')+(ga.src.trim()?' the competitor\'s page.':' type the address, open it, copy, paste.')}]);return}
+  const a=parse(ga),b=parse(gb),full=ga.mode==='source'&&gb.mode==='source',inR=(v,lo,hi)=>v>=lo&&v<=hi?1:0,alt=x=>x.imgs?Math.round((1-x.noAlt/x.imgs)*100):100;
+  // [label, yours, theirs, score fn (higher is better), display fn, advice when losing, needs page source]
   const M=[
-   ['Title length (chars)',a.title.length,b.title.length,v=>inR(v,20,65),String,'Bring your title into the 20 to 65 character range.'],
-   ['Meta description (chars)',a.desc.length,b.desc.length,v=>inR(v,70,165),String,'Write a 70 to 165 character meta description.'],
-   ['H1 tags',a.h1s.length,b.h1s.length,v=>v===1?1:0,String,'Use exactly one H1.'],
+   ['Title length (characters)',a.title.length,b.title.length,v=>inR(v,20,65),String,'Bring your title into the 20 to 65 character range.',1],
+   ['Meta description (characters)',a.desc.length,b.desc.length,v=>inR(v,70,165),String,'Write a 70 to 165 character meta description.',1],
+   ['H1 headings',a.h1s.length,b.h1s.length,v=>v===1?1:0,String,'Use exactly one H1.'],
    ['H2 sections',a.h2s.length,b.h2s.length,v=>v,String,'They break the topic into more sections. Add H2s for the subtopics you skip.'],
    ['Question headings',a.qHeads.length,b.qHeads.length,v=>v,String,'They answer more questions directly. Add headings phrased as customer questions.'],
    ['Word count',a.words,b.words,v=>v,fmtN,'Their page goes deeper. Cover what they cover that you do not.'],
@@ -286,18 +381,32 @@ function render(){
    ['Images',a.imgs,b.imgs,v=>v,String,'They use more images.'],
    ['Alt text coverage',alt(a),alt(b),v=>v,v=>v+'%','Add alt text to every image.'],
    ['Lists and tables',a.lists,b.lists,v=>v,String,'They present information in lists or tables, which are easier to scan and cite.'],
-   ['Schema types',a.types.length,b.types.length,v=>v,String,'They mark up more: '+b.types.filter(t=>!a.types.includes(t)).join(', ')+'.'],
-   ['FAQ markup',a.types.includes('FAQPage')?1:0,b.types.includes('FAQPage')?1:0,v=>v,v=>v?'Yes':'No','Add FAQPage markup for your on-page questions.'],
-   ['Canonical tag',a.canonical?1:0,b.canonical?1:0,v=>v,v=>v?'Yes':'No','Add a canonical link tag.'],
-   ['Social tags',a.ogTitle&&a.ogImage?1:0,b.ogTitle&&b.ogImage?1:0,v=>v,v=>v?'Yes':'No','Add og:title and og:image.'],
-   ['Author or date',(a.author?1:0)+(a.dated?1:0),(b.author?1:0)+(b.dated?1:0),v=>v,v=>v===2?'Both':v?'One':'None','Show who wrote the page and when it was updated.']];
-  let w=0,l=0;const gaps=[];
-  $('#rows').innerHTML=M.map(m=>{const sa=m[3](m[1]),sb=m[3](m[2]),r=sa>sb?'win':sa<sb?'lose':'';if(r==='win')w++;if(r==='lose'){l++;gaps.push({s:'bad',t:m[0],d:m[5]})}
+   ['Schema types',a.types.length,b.types.length,v=>v,String,'They mark up more: '+b.types.filter(t=>!a.types.includes(t)).join(', ')+'.',1],
+   ['FAQ markup',a.types.includes('FAQPage')?1:0,b.types.includes('FAQPage')?1:0,v=>v,v=>v?'Yes':'No','Add FAQPage markup for your on-page questions.',1],
+   ['Canonical tag',a.canonical?1:0,b.canonical?1:0,v=>v,v=>v?'Yes':'No','Add a canonical link tag.',1],
+   ['Social tags',a.ogTitle&&a.ogImage?1:0,b.ogTitle&&b.ogImage?1:0,v=>v,v=>v?'Yes':'No','Add og:title and og:image.',1],
+   ['Author or date',(a.author?1:0)+(a.dated?1:0),(b.author?1:0)+(b.dated?1:0),v=>v,v=>v===2?'Both':v?'One':'None','Show who wrote the page and when it was updated.',1]];
+  let w=0,l=0,skip=0;const list=[];
+  $('#rows').innerHTML=M.map(m=>{if(m[6]&&!full){skip++;return '<tr><td>'+m[0]+'</td><td class="n">--</td><td class="n">--</td><td><span class="hint">Needs both page sources</span></td></tr>'}
+    const sa=m[3](m[1]),sb=m[3](m[2]),r=sa>sb?'win':sa<sb?'lose':'';if(r==='win')w++;if(r==='lose'){l++;list.push({s:'bad',t:m[0],d:m[5]})}
     return '<tr><td>'+m[0]+'</td><td class="n '+r+'">'+esc(m[4](m[1]))+'</td><td class="n">'+esc(m[4](m[2]))+'</td><td>'+(r==='win'?'<span class="pill good">You</span>':r==='lose'?'<span class="pill bad">Them</span>':'<span class="hint">Even</span>')+'</td></tr>'}).join('');
-  tiles('#t',[['You win',String(w),'good','metrics'],['They win',String(l),l?'bad':'good','metrics'],['Even',String(M.length-w-l),'','metrics']]);
-  $('#checks').innerHTML=checksHTML(gaps.length?gaps:[{s:'good',t:'No gaps',d:'You match or beat this competitor on every metric measured.'}]);
+  tiles('#t',[['You win',String(w),'good','metrics'],['They win',String(l),l?'bad':'good','metrics'],['Even',String(M.length-w-l-skip),'','metrics']].concat(skip?[['Not compared',String(skip),'warn','paste both page sources']]:[]));
+  $('#checks').innerHTML=checksHTML(list.length?list:[{s:'good',t:'No gaps',d:'You match or beat this competitor on every metric measured.'}]);
+  const ta=toks(a.text),tb=toks(b.text);
+  gaps=[1,2,3].map(n=>{const mine=ngrams(ta,n);return [...ngrams(tb,n)].filter(e=>e[1]>=2&&!mine.has(e[0])).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0]))});
+  const sa=new Set(ta.filter(x=>!STOPW.has(x)&&x.length>2)),sb=new Set(tb.filter(x=>!STOPW.has(x)&&x.length>2)),shared=[...sb].filter(x=>sa.has(x)).length;
+  tiles('#gt',[['Missing phrases',String(gaps[0].length+gaps[1].length+gaps[2].length),gaps[1].length?'warn':'good','they use twice or more'],['Shared vocabulary',sb.size?fmtP(shared/sb.size*100,0):'n/a','','of their distinct words'],['Your words',fmtN(ta.length)],['Their words',fmtN(tb.length)]]);
+  document.querySelectorAll('#gn button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.n===N)));
+  const g=gaps[N-1].slice(0,30);
+  $('#grows').innerHTML=g.length?g.map(e=>'<tr><td>'+esc(e[0])+'</td><td class="n">'+e[1]+'</td></tr>').join(''):'<tr><td colspan="2" class="note">No '+N+'-word phrase they repeat is missing from your page.</td></tr>';
 }
-const s=load('compete');if(s){$('#a').value=s.A;$('#b').value=s.B}$('#exTag').hidden=true;$('#a').placeholder='Paste your page\'s HTML source here';$('#b').placeholder='Paste the competitor page\'s HTML source here';clearBtn(['#a','#b'],render);
-['#a','#b'].forEach(i=>$(i).addEventListener('input',()=>{$('#exTag').hidden=true;render()}));
-$('#reset').addEventListener('click',()=>{$('#a').value=EX_PAGE;$('#b').value=EX_COMP;$('#exTag').hidden=false;render()});render();
+const ch=()=>{$('#exTag').hidden=true;draw()};
+const PA=intake('#pa',{key:'cmp-a',kind:'page',label:'Your page address',onChange:ch}),PB=intake('#pb',{key:'cmp-b',kind:'page',label:'Competitor page address',onChange:ch});
+const old=load('compete')||load('gap');if(old&&old.A&&!PA.get().src){PA.set('',old.A);PB.set('',old.B||'')}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;draw()}});
+$('#gn').addEventListener('click',e=>{const b=e.target.closest('button');if(b){N=+b.dataset.n;draw()}});
+$('#csv').addEventListener('click',e=>copyText(e.currentTarget,'phrase,words,competitor_uses\n'+gaps.flatMap((g,i)=>g.map(x=>'"'+x[0]+'",'+(i+1)+','+x[1])).join('\n')));
+$('#sample').addEventListener('click',()=>{PA.set('https://www.example.com/emergency-plumber/',EX_PAGE,'source');PB.set('https://www.example.org/24-hour-plumber/',EX_COMP,'source');$('#exTag').hidden=false;draw()});
+$('#clear').addEventListener('click',()=>{PA.set('','');PB.set('','');$('#exTag').hidden=true;draw()});
+draw();
 </script></body></html>

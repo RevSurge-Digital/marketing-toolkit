@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SERP Snippet Preview</title>
-<link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="A Google search result preview tool for SEO. Type a page title, meta description and URL to see how the listing looks on desktop and mobile, with pixel-width meters that show where Google cuts the text off. Includes keyword bolding, star rating, sponsored label and AI Overview toggles, and copyable meta tags. Also called a SERP simulator or snippet optimizer.">
+<meta name="claude:search" content="A Google search result preview tool for SEO. Type a page title, meta description and URL to see how the listing looks on desktop and mobile, with pixel-width meters that show where Google cuts the text off. Runs seven checks on the description, with keyword bolding, star rating, sponsored label and AI Overview toggles, and copyable meta tags. Also called a SERP simulator, snippet optimizer or meta description checker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>:root{
   /* layout: inputs on the left, live result on the right from 880px; one column below */
@@ -117,7 +116,7 @@ footer{flex-direction:column;gap:14px;padding-top:22px}
 @media(max-width:880px){body::before,body::after{position:absolute;width:100%;height:300px;bottom:auto}.wrap{display:flex;flex-direction:column}.top{padding:36px 20px 0}.grid{display:flex;flex-direction:column;gap:0}.grid>:first-child{margin:22px 20px}.grid>.col{padding:8px 20px 24px}footer{margin:0 20px 28px;color:var(--muted);border-top-color:var(--line)}footer a{color:var(--accent)}}
 </style></head><body><div class="wrap">
 <header class="top"><p class="kicker">SEO &amp; AEO · runs in your browser</p><h1>SERP Snippet Preview</h1>
-<p class="lede">See your Google listing before you publish. Google cuts titles and descriptions by pixel width, not character count, so the meters below measure pixels.</p></header>
+<p class="lede">See your Google listing before you publish. Google cuts titles and descriptions by pixel width, not character count, so the meters measure pixels, and seven checks grade the description as you type.</p></header>
 <main class="grid">
 <section class="panel" aria-label="Your listing">
   <div class="row" style="justify-content:space-between"><h2>Your listing</h2><span class="tag" id="exTag">Sample data</span></div>
@@ -140,6 +139,7 @@ footer{flex-direction:column;gap:14px;padding-top:22px}
 <div class="col">
   <section class="panel" aria-label="Desktop preview"><h2>Desktop</h2><div id="aio-d"></div><div class="serp" id="p-d"></div></section>
   <section class="panel" aria-label="Mobile preview"><h2>Mobile</h2><div id="aio-m"></div><div class="serp mobile" id="p-m"></div></section>
+  <section class="panel" aria-label="Description checks"><div class="row" style="justify-content:space-between"><h2>Description checks</h2><span class="pill" id="dscore"></span></div><ul class="checks" id="dchecks"></ul></section>
   <section class="panel" aria-label="Meta tags"><div class="row" style="justify-content:space-between"><h2>Meta tags</h2><button id="copy" type="button">Copy tags</button></div><pre class="out" id="tags"></pre></section>
 </div>
 </main>
@@ -198,6 +198,33 @@ function card(v,dev){
    (v.stars?'<div class="stars"><span>★★★★★</span> 4.9 · 128 reviews (sample rating)</div>':'')+
    '<p class="de">'+(d.text?bold(d.text,v.kw):'Your meta description')+'</p>';
 }
+const CTA=/\b(call|book|get|shop|buy|learn|discover|find|compare|try|start|request|schedule|order|download|see|read|explore|contact|join|sign up|browse|visit|claim|save)\b/i;
+const PLACEHOLDER=/(lorem ipsum|description here|your description|insert description|add description|sample description|todo|tbd|just another wordpress site|\[[^\]]*\]|\{\{[^}]*\}\})/i;
+function analyze(d,kw){
+  const t=d.trim(),w=px(t,DESC_FONT),L=LIMITS.desc,out=[];
+  if(!t){out.push({s:'bad',t:'Presence',d:'No description yet. Without one, Google writes its own from page text.'});return{out,w}}
+  out.push({s:'good',t:'Presence',d:'A description is set.'});
+  if(w<400)out.push({s:'warn',t:'Length',d:'Only '+w+' px wide. You have room for a fuller pitch, up to about '+L.desktop+' px.'});
+  else if(w>L.desktop)out.push({s:'bad',t:'Length',d:w+' px is over the '+L.desktop+' px desktop limit by '+(w-L.desktop)+' px.'});
+  else out.push({s:'good',t:'Length',d:w+' px fits within the '+L.desktop+' px desktop limit.'});
+  if(w>L.desktop)out.push({s:'bad',t:'Truncation',d:'Cut off on desktop and mobile. Move the important part to the front.'});
+  else if(w>L.mobile)out.push({s:'warn',t:'Truncation',d:'Shows in full on desktop but is cut on mobile after about '+L.mobile+' px. Check that the first part stands on its own.'});
+  else out.push({s:'good',t:'Truncation',d:'Shows in full on desktop and mobile.'});
+  const k=kw.trim();
+  if(!k)out.push({s:'warn',t:'Keyword placement',d:'Add a target keyword to check whether it appears and how early.'});
+  else{const i=t.toLowerCase().indexOf(k.toLowerCase());
+    if(i<0){const parts=k.toLowerCase().split(/\s+/),hit=parts.filter(p=>new RegExp('\\b'+reEsc(p)+'\\b','i').test(t));
+      out.push(hit.length===parts.length?{s:'warn',t:'Keyword placement',d:'Every word of the keyword appears, but not as the exact phrase.'}:{s:'bad',t:'Keyword placement',d:'"'+k+'" does not appear. Google bolds matching words, which draws the eye.'})}
+    else{const before=px(t.slice(0,i+k.length),DESC_FONT);
+      out.push(before<=L.mobile?{s:'good',t:'Keyword placement',d:'The keyword appears early enough to show on mobile.'}:{s:'warn',t:'Keyword placement',d:'The keyword appears, but after the mobile cut-off. Move it earlier.'})}}
+  const words=t.split(/\s+/),caps=words.filter(x=>x.replace(/[^A-Za-z]/g,'').length>=3&&x===x.toUpperCase()&&/[A-Z]/.test(x));
+  out.push(caps.length>=3||caps.length/words.length>0.2?{s:'bad',t:'Capital letters',d:caps.length+' words are in all caps ('+caps.slice(0,4).join(', ')+'). It reads as shouting and can be rewritten by Google.'}:{s:'good',t:'Capital letters',d:'No shouting. Capitals are used normally.'});
+  const ph=t.match(PLACEHOLDER);
+  out.push(ph?{s:'bad',t:'Placeholder text',d:'Found "'+ph[0]+'", which looks like leftover template text.'}:{s:'good',t:'Placeholder text',d:'No leftover template text.'});
+  const c=t.match(CTA);
+  out.push(c?{s:'good',t:'Call to action',d:'Uses an action word ("'+c[0]+'").'}:{s:'warn',t:'Call to action',d:'No clear action word. Try ending with what the reader should do next, such as call, book or compare.'});
+  return{out,w};
+}
 function render(){
   const v=read(),tw=px(v.title.trim(),TITLE_FONT),dw=px(v.desc.trim(),DESC_FONT);
   setMeter($('#m-t-d'),'Title, desktop',tw,LIMITS.title.desktop,200);
@@ -208,6 +235,7 @@ function render(){
   const a=v.aio?'<div class="aio"><strong>AI Overview</strong><br>When Google shows an AI Overview, it sits above the first organic result and pushes your listing further down the page.</div>':'';
   $('#aio-d').innerHTML=a;$('#aio-m').innerHTML=a;
   $('#tags').textContent='<title>'+esc(v.title.trim())+'</title>\n<meta name="description" content="'+esc(v.desc.trim())+'">';
+  const r=analyze(v.desc,v.kw),pass=r.out.filter(c=>c.s==='good').length,any=v.desc.trim();$('#dchecks').innerHTML=checksHTML(r.out);$('#dscore').textContent=pass+' of '+(any?7:1)+' pass';$('#dscore').className='pill '+(r.out.some(c=>c.s==='bad')?'bad':pass===7?'good':'warn');
   save('serp-preview',v);
 }
 const saved=load('serp-preview');
